@@ -9,7 +9,7 @@
 [![Babele](https://img.shields.io/badge/Babele-required-7b3f99?style=flat-square)](https://foundryvtt.com/packages/babele)
 
 为 Foundry VTT 的 **Crucible** 系统及其官方合集提供中文翻译，依赖 Babele 加载。
-**当前版本 0.9.20，对应 Crucible 0.11.1。**
+**当前版本 0.9.21，对应 Crucible 0.12.0。**
 
 ## 安装 / Install
 
@@ -36,7 +36,7 @@ https://github.com/takaqiao/crucible-cn/releases/latest/download/module.json
 
 ## 依赖 / Requires
 
-- Foundry VTT **v14.368+**（`compatibility`：minimum 14.368 / verified 14.368）
+- Foundry VTT **v14.368+**（已在 14.371 验证）
 - Crucible 系统 **v0.11.1+**
 - [Babele](https://foundryvtt.com/packages/babele) **v2.9.1+**
 
