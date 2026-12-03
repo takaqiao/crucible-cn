@@ -465,6 +465,240 @@
           "description": "<p>先祖守护者是警觉魂灵的无形显现。它无法被伤害、无法被违背意愿地移动，也无法被击溃，其他生物可自由穿过它所占据的空间。它在战场上压倒性的存在感，使其在判定敌人是否被夹击时计为<strong>三个生物</strong>。</p>"
         }
       }
+    },
+    "Animated Blade": {
+      "name": "活化刀剑 Animated Blade",
+      "tokenName": "活化刀剑",
+      "archetype": {
+        "description": "<p>这件武器由<strong>念力符文</strong>赋予活力，会向敌人发动攻击，造成@Rule[damageType.slashing]伤害。</p>",
+        "name": "活化刀剑 Animated Blade"
+      },
+      "biography": {
+        "appearance": "<p>一柄饱经风霜的利刃悬在半空，刃口满是豁痕，缓缓转动，仿佛有一只无形的手在操控。它轻轻摆动，剑尖微沉，姿态从容，宛如决斗者正在试探距离。锋刃一闪，便能见血。</p>"
+      },
+      "taxonomy": {
+        "description": "<p>超魔法概念“念力”的化身。</p>",
+        "name": "念力活化物 Kinetic Animation"
+      },
+      "items": {
+        "Bastard Sword": {
+          "name": "手半剑 Bastard Sword",
+          "description": {
+            "public": "<p>手半剑，也称为一手半剑，是一种多用武器，拥有一把约40英寸长的笔直双刃剑身。这种武器被打造得既适合单手灵活挥舞，也能发挥双手持用的力量。</p>"
+          }
+        },
+        "Blindsight": {
+          "description": "<p>@ref[actor.name]{该生物}无需依靠视觉即可感知周遭，能察觉 60 英尺内生物与物体的精确位置。它不受@Condition[blinded]、黑暗或隐形影响，凡以此方式察觉到的生物，对它而言均视为可见。</p>",
+          "name": "盲视 Blindsight"
+        },
+        "Bloodless": {
+          "description": "<p>@ref[actor.name]{该生物}没有血液、要害器官或可供利用的弱点。它免疫@Condition[bleeding]状态，且针对它的<strong>打击</strong>其@Rule[dice.criticalSuccessThreshold]提高 2。</p>",
+          "name": "无血 Bloodless"
+        },
+        "False Appearance": {
+          "description": "<p>当其保持静止不动时，@ref[actor.name]{生物}与某个其他物体或材料无法区分。</p>",
+          "name": "伪装外表 False Appearance"
+        },
+        "Heavy Strike": {
+          "description": "<p>你知道如何使用重型武器打出沉重的打击，在每一次挥击中都倾注你全部的力量。</p>",
+          "name": "强力打击 Heavy Strike",
+          "actions": {
+            "heavyStrike": {
+              "description": "<p>你将全身重量压在主手武器上，发动一次具有@Rule[action.massive]特性的@Rule[action.strike]。这一击耗时更久，威力也大得多。</p>",
+              "name": "强力打击 Heavy Strike"
+            }
+          }
+        },
+        "Leg Sweep": {
+          "description": "<p>你使用一把以@Rule[ability.strength]成长的武器横扫敌人，使其失去平衡，低挥以将他们扫倒在地。</p>",
+          "name": "扫腿 Leg Sweep",
+          "actions": {
+            "legSweep": {
+              "description": "<p>你用主手武器进行一次@Rule[action.strike]。此技巧具有@Rule[action.difficult]特性，造成@Rule[action.slight]伤害。若成功，目标陷入@Condition[prone]状态。</p>",
+              "name": "扫腿 Leg Sweep",
+              "effects": [
+                {
+                  "name": "扫腿 Leg Sweep"
+                }
+              ]
+            }
+          }
+        },
+        "Living Weapon": {
+          "description": "<p>@ref[actor.name]{生物}的身躯本身就是武器。当它只装备武器、未穿戴护甲时，将其@Rule[ability.toughness]值加到@Rule[defense.parry]防御上。</p>",
+          "name": "活体兵器 Living Weapon"
+        },
+        "Opportunist": {
+          "description": "<p>你会抓住一切机会，趁敌人背对你时加以利用。即使你原本处于@Rule[movement.fullyEngaged]状态，你仍可以进行一次@Action[default reactiveStrike]。</p>",
+          "name": "机会主义者 Opportunist"
+        },
+        "Subtle Extrication": {
+          "description": "<p>你知道如何在远离对手时不让自己暴露于对方最猛烈的反击之下。任何针对你的@Action[default reactiveStrike]，在进行时都带有@Rule[dice.bane]{+1 祸骰}。</p>",
+          "name": "巧妙脱身 Subtle Extrication"
+        },
+        "Weak Points": {
+          "description": "<p>你能识别出攻击敌人弱点的时机。使用随@Rule[ability.dexterity]成长的武器攻击处于@Condition[unaware]、@Condition[flanked]或@Condition[exposed]状态的目标时，你的任何<strong>打击</strong>都获得 +2 伤害。</p>",
+          "name": "弱点 Weak Points"
+        }
+      }
+    },
+    "Animated Bludgeon": {
+      "name": "活化钝器 Animated Bludgeon",
+      "tokenName": "活化钝器",
+      "archetype": {
+        "description": "<p>这件武器由<strong>念力符文</strong>赋予活力，会向敌人发动攻击，造成@Rule[damageType.bludgeoning]伤害。</p>",
+        "name": "活化钝器 Animated Bludgeon"
+      },
+      "biography": {
+        "appearance": "<p>一根破旧的重棍竖直悬在半空，棍身箍着布满凹痕的铁条。沉重的棍头缓缓起伏，令人望而生畏。单看棍身上累累的伤痕，就能想见每一次挥击足以碎骨的力道。</p>"
+      },
+      "taxonomy": {
+        "description": "<p>超魔法概念“念力”的化身。</p>",
+        "name": "念力活化物 Kinetic Animation"
+      },
+      "items": {
+        "Blindsight": {
+          "description": "<p>@ref[actor.name]{该生物}无需依靠视觉即可感知周遭，能察觉 60 英尺内生物与物体的精确位置。它不受@Condition[blinded]、黑暗或隐形影响，凡以此方式察觉到的生物，对它而言均视为可见。</p>",
+          "name": "盲视 Blindsight"
+        },
+        "Bloodless": {
+          "description": "<p>@ref[actor.name]{该生物}没有血液、要害器官或可供利用的弱点。它免疫@Condition[bleeding]状态，且针对它的<strong>打击</strong>其@Rule[dice.criticalSuccessThreshold]提高 2。</p>",
+          "name": "无血 Bloodless"
+        },
+        "Bull Rush": {
+          "description": "<p>你可以运用你的体能优势推开挡住你去路的对手。</p>",
+          "name": "猛撞 Bull Rush",
+          "actions": {
+            "bullrush": {
+              "description": "<p>你以强劲的冲势移动至多相当于你@Rule[movement.stride]的距离，穿过路径上一名其他生物所占的空间。盟友会让你自由通过。</p><p>敌人会阻挡你通过：对其@Rule[defense.fortitude]防御进行一次@Rule[skill.athletics]@Rule[action.skill]攻击。@Rule[dice.success]时，你冲过其所占的空间，将其击至@Condition[prone]，且其不能对你进行任何@Action[default reactiveStrike]。@Rule[dice.failure]时，你的移动会被阻挡，并且你仍停留在当前位置。</p>",
+              "name": "猛撞 Bull Rush",
+              "effects": [
+                {
+                  "name": "猛撞 Bull Rush"
+                }
+              ]
+            }
+          }
+        },
+        "Disarming Strike": {
+          "description": "<p>一种旨在解除对手武装的武技，迫使其丢下主手中持握的一件物品。</p>",
+          "name": "缴械打击 Disarming Strike",
+          "actions": {
+            "disarmingStrike": {
+              "description": "<p>你对单个目标进行一次@Rule[action.strike]，对抗其@Rule[defense.reflex]防御。此技巧具有@Rule[action.difficult]特性，造成@Rule[action.weakened]伤害。若成功，此次@Rule[action.disarm]攻击会让目标掉落主手武器。</p>",
+              "name": "缴械打击 Disarming Strike"
+            }
+          }
+        },
+        "False Appearance": {
+          "description": "<p>当其保持静止不动时，@ref[actor.name]{生物}与某个其他物体或材料无法区分。</p>",
+          "name": "伪装外表 False Appearance"
+        },
+        "Heavy Strike": {
+          "description": "<p>你知道如何使用重型武器打出沉重的打击，在每一次挥击中都倾注你全部的力量。</p>",
+          "name": "强力打击 Heavy Strike",
+          "actions": {
+            "heavyStrike": {
+              "description": "<p>你将全身重量压在主手武器上，发动一次具有@Rule[action.massive]特性的@Rule[action.strike]。这一击耗时更久，威力也大得多。</p>",
+              "name": "强力打击 Heavy Strike"
+            }
+          }
+        },
+        "Living Weapon": {
+          "description": "<p>@ref[actor.name]{生物}的身躯本身就是武器。当它只装备武器、未穿戴护甲时，将其@Rule[ability.toughness]值加到@Rule[defense.parry]防御上。</p>",
+          "name": "活体兵器 Living Weapon"
+        },
+        "Opportunist": {
+          "description": "<p>你会抓住一切机会，趁敌人背对你时加以利用。即使你原本处于@Rule[movement.fullyEngaged]状态，你仍可以进行一次@Action[default reactiveStrike]。</p>",
+          "name": "机会主义者 Opportunist"
+        },
+        "Subtle Extrication": {
+          "description": "<p>你知道如何在远离对手时不让自己暴露于对方最猛烈的反击之下。任何针对你的@Action[default reactiveStrike]，在进行时都带有@Rule[dice.bane]{+1 祸骰}。</p>",
+          "name": "巧妙脱身 Subtle Extrication"
+        },
+        "War Hammer": {
+          "name": "战锤 War Hammer",
+          "description": {
+            "public": "<p>战锤专为击碎板甲、砸裂盾牌而打造，配有沉重的钝头，安装在加固的长柄顶端，在那些崇尚力量胜于灵巧之人的手中带来毁灭。</p>"
+          }
+        }
+      }
+    },
+    "Animated Needle": {
+      "name": "活化尖针 Animated Needle",
+      "tokenName": "活化尖针",
+      "archetype": {
+        "description": "<p>这件武器由<strong>念力符文</strong>赋予活力，会向敌人发动攻击，造成@Rule[damageType.piercing]伤害。</p>",
+        "name": "活化尖针 Animated Needle"
+      },
+      "biography": {
+        "appearance": "<p>一根黯淡的细钢针静静悬在半空，只有针尖徐徐游移，仿佛在搜寻目标。这寂静令人不安：只消甲胄或血肉露出一丝空隙，它便会像毒蛇一般疾刺过去。</p>"
+      },
+      "taxonomy": {
+        "description": "<p>超魔法概念“念力”的化身。</p>",
+        "name": "念力活化物 Kinetic Animation"
+      },
+      "items": {
+        "Blindsight": {
+          "description": "<p>@ref[actor.name]{该生物}无需依靠视觉即可感知周遭，能察觉 60 英尺内生物与物体的精确位置。它不受@Condition[blinded]、黑暗或隐形影响，凡以此方式察觉到的生物，对它而言均视为可见。</p>",
+          "name": "盲视 Blindsight"
+        },
+        "Bloodless": {
+          "description": "<p>@ref[actor.name]{该生物}没有血液、要害器官或可供利用的弱点。它免疫@Condition[bleeding]状态，且针对它的<strong>打击</strong>其@Rule[dice.criticalSuccessThreshold]提高 2。</p>",
+          "name": "无血 Bloodless"
+        },
+        "False Appearance": {
+          "description": "<p>当其保持静止不动时，@ref[actor.name]{生物}与某个其他物体或材料无法区分。</p>",
+          "name": "伪装外表 False Appearance"
+        },
+        "Hamstring": {
+          "description": "<p>你使用一把挥砍武器攻击敌人的腿部，使其移动受阻。</p>",
+          "name": "断筋打击 Hamstring",
+          "actions": {
+            "hamstring": {
+              "description": "<p>你进行一次<strong>打击</strong>攻击，此攻击为@Rule[action.difficult]，但若成功，则会施加@Condition[slowed]状态，持续<strong>3 轮</strong>。</p>",
+              "name": "断筋打击 Hamstring",
+              "effects": [
+                {
+                  "name": "断筋打击 Hamstring"
+                }
+              ]
+            }
+          }
+        },
+        "Living Weapon": {
+          "description": "<p>@ref[actor.name]{生物}的身躯本身就是武器。当它只装备武器、未穿戴护甲时，将其@Rule[ability.toughness]值加到@Rule[defense.parry]防御上。</p>",
+          "name": "活体兵器 Living Weapon"
+        },
+        "Lunge": {
+          "description": "<p>你知道如何在战斗中流畅地挥舞轻型武器，展现出高度的机动性与优雅。</p>",
+          "name": "突刺 Lunge",
+          "actions": {
+            "lunge": {
+              "description": "<p>你灵巧地向前探身，以突如其来的迅捷发动攻击，使用一把以@Rule[ability.dexterity]成长的武器，对单个目标进行一次<strong>打击</strong>，攻击距离增加<strong>+2 英尺</strong>。</p><p>此次攻击具有@Rule[action.difficult]特性，但你不会离开当前所在位置，此次攻击也不会引发@Action[default reactiveStrike]。</p>",
+              "name": "突刺 Lunge"
+            }
+          }
+        },
+        "Opportunist": {
+          "description": "<p>你会抓住一切机会，趁敌人背对你时加以利用。即使你原本处于@Rule[movement.fullyEngaged]状态，你仍可以进行一次@Action[default reactiveStrike]。</p>",
+          "name": "机会主义者 Opportunist"
+        },
+        "Spear": {
+          "name": "矛 Spear",
+          "description": {
+            "public": "<p>矛是一种兼具延伸与节奏感的武器，配有长柄和钢制矛尖，无论是在盾墙后稳住战线，还是借助致命的力量掷出，都非常合适。</p>"
+          }
+        },
+        "Subtle Extrication": {
+          "description": "<p>你知道如何在远离对手时不让自己暴露于对方最猛烈的反击之下。任何针对你的@Action[default reactiveStrike]，在进行时都带有@Rule[dice.bane]{+1 祸骰}。</p>",
+          "name": "巧妙脱身 Subtle Extrication"
+        },
+        "Weak Points": {
+          "description": "<p>你能识别出攻击敌人弱点的时机。使用随@Rule[ability.dexterity]成长的武器攻击处于@Condition[unaware]、@Condition[flanked]或@Condition[exposed]状态的目标时，你的任何<strong>打击</strong>都获得 +2 伤害。</p>",
+          "name": "弱点 Weak Points"
+        }
+      }
     }
   }
 }

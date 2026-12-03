@@ -2,10 +2,12 @@
   "label": "Taxonomies",
   "folders": {
     "Dragon": "Dragon",
+    "Companion": "Companion",
     "Elemental": "Elemental",
     "Monstrosity": "Monstrosity",
     "Undead": "Undead",
     "Giant": "Giant",
+    "Fey": "Fey",
     "Humanoid": "Humanoid",
     "Construct": "Construct",
     "Beast": "Beast",
@@ -16,6 +18,9 @@
     "Amphibian": {
       "name": "Amphibian",
       "description": "<p>Beasts which dwell within or nearby water. Amphibians are typically dexterous, but some varieties are powerful or large in size.</p><ul><li><p>@Rule[movement.size]: variable</p></li><li><p>@Rule[movement.stride]: variable</p></li></ul>"
+    },
+    "Animated Armor": {
+      "name": "Animated Armor"
     },
     "Apparatus": {
       "name": "Apparatus",
@@ -29,6 +34,18 @@
       "name": "Automaton",
       "description": "<p>Constructs designed as a reflection of humanoids to serve in the completion of simple labor tasks.</p>"
     },
+    "Beast of the Air": {
+      "name": "Beast of the Air",
+      "description": "<p>Companion beasts who take to the skies. Their view from above can provide their masters a strong tactical advantage, and they remain dexterous enough to aid in combat when necessary.</p>"
+    },
+    "Beast of the Land": {
+      "name": "Beast of the Land",
+      "description": "<p>Companion beasts who stride across land. Their strength and pack hunter tactics serve their masters well, often acting as another frontline team member.</p>"
+    },
+    "Beast of the Sea": {
+      "name": "Beast of the Sea",
+      "description": "<p>Companion beasts who dwell in the deep. Their blindsight can reveal to their masters the location of would-be hidden enemies, and woe unto any who find themselves ensnared by such beasts.</p>"
+    },
     "Boar": {
       "name": "Boar",
       "description": "<p>Mammals with thick hide, dangerous tusks, and a powerful low-seated center of mass.</p>"
@@ -36,6 +53,10 @@
     "Hyena": {
       "name": "Hyena",
       "description": "Mammals from the hyena family. Hyenas are carnivorous pack hunters with powerful necks and jaws."
+    },
+    "Cockatrice": {
+      "name": "Cockatrice",
+      "description": "<p>Monstrosities with the body of a wyvern and the head of a rooster, Cockatrices possess the unique ability to petrify other beings using their breath attack.</p>"
     },
     "Drake": {
       "name": "Drake",
@@ -57,6 +78,10 @@
       "name": "Frost Elemental",
       "description": "<p>Elemental creatures corresponding to the element of Frost.</p>"
     },
+    "Frost Ooze": {
+      "name": "Frost Ooze",
+      "description": "<p>A heaving mass of frozen rot, its translucent body clouded with dead leaves, bones and dark swamp muck. A sickly reek and a creeping frost rise from wherever it oozes. Frost crystals form and crack across its surface, and its stench poisons the air around it.</p>"
+    },
     "Ghoul": {
       "name": "Ghoul",
       "description": "<p>Malevolent and cunning undead who retain enough of their mortal cognition to construct and execute upon plans and schemes to torment or destroy living creatures.</p>"
@@ -64,6 +89,10 @@
     "Grave Hound": {
       "name": "Grave Hound",
       "description": "<p>Terrible undead canines who have fallen to corruption and become servants of undeath. Grave Hounds are found as guardians of unholy places, companions to the forces of undeath, or as terrible packs dispatched to hunt and terrorize the living.</p>"
+    },
+    "Hadrosaur": {
+      "name": "Hadrosaur",
+      "description": "<p>Herbivorous dinosaurs easily picked out by their duck-bill-like snouts and the large crests on their heads.</p>"
     },
     "Harbinger": {
       "name": "Harbinger",
@@ -73,6 +102,22 @@
       "name": "Hobgoblin",
       "description": "Hobgoblins are humanoids which typically congregate in martial societies which are orderly and disciplined. Hobgoblins are both cunning and uncompromising, making dangerous foes or powerful allies."
     },
+    "Jellyfish": {
+      "name": "Jellyfish",
+      "description": "<p>Invertebrate sea creatures known for their amorphous translucent bodies.</p>"
+    },
+    "Kelpie": {
+      "name": "Kelpie",
+      "description": "<p>Shapeshifting Fey beings which reside in and around bodies of water, their natural form is that of an imposing horse, but for the water weeds appearing to make up their manes and tails. They are capable of shifting into equine and humanoid forms, and often do so in order to lure unsuspecting victims to a watery grave.</p>"
+    },
+    "Kinetic Animation": {
+      "name": "Kinetic Animation",
+      "description": "<p>An embodiment of the metamagical concept of Kinesis.</p>"
+    },
+    "Mammoth": {
+      "name": "Mammoth",
+      "description": "<p>A hulking, thick-furred elephantid well adapted to the cold. Its tusks twist in spirals and grow to impressive lengths.</p>"
+    },
     "Moose": {
       "name": "Moose",
       "description": "<p>A slightly goofy, bent-nosed face does little to detract from the imposing height and bulk of this ungulate.</p>"
@@ -81,9 +126,21 @@
       "name": "Mud Elemental",
       "description": "<p>Shapeless elementals of caustic mud and sludge: soft, mindless, and corrosive. They engulf and dissolve what they cannot crush.</p>"
     },
+    "Naiad": {
+      "name": "Naiad",
+      "description": "<p>Water nymphs — Fey protectors of freshwater bodies of water. Naiads typically resemble female humanoids, and each is bound to a particular body of water, from which they will not usually stray far willingly; though it is possible for a Naiad to bind themselves to a new body of water, should the need or desire arise.</p>"
+    },
     "Ogre": {
       "name": "Ogre",
       "description": "<p>Hulking giantkin which are reknowned for their brute strength and direct problem-solving approach.</p>"
+    },
+    "Porcupine": {
+      "name": "Porcupine",
+      "description": "<p>A stout, waddling forager of the deep woods, the porcupine is armored in a mantle of barbed quills that bristle at the first hint of danger. When threatened, it turns its back, rattles its quills like a dry reed fence, and waits for its foe to make the mistake.</p>"
+    },
+    "Raven": {
+      "name": "Raven",
+      "description": "<p>Flying beasts of the corvid family. Ravens are highly intelligent and social creatures able to emulate speech, and are more than capable of acting as both hunter and scavenger.</p>"
     },
     "Rodent": {
       "name": "Rodent",
@@ -112,6 +169,10 @@
     "War Machine": {
       "name": "War Machine",
       "description": "<p>Constructs built for the purpose of being instruments of war or formidable guardians.</p>"
+    },
+    "Water Elemental": {
+      "name": "Water Elemental",
+      "description": "<p>Elemental creatures corresponding to the element of Frost.</p>"
     },
     "Werewolf": {
       "name": "Werewolf",

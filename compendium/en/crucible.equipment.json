@@ -56,7 +56,7 @@
       "actions": {
         "alchemistsFire": {
           "name": "Alchemist's Fire",
-          "description": "<p>You hurl the @ref[item.name], dealing @Rule[action.weakened] immediate <strong>Fire</strong> damage but causing the @Condition[burning] condition to all enemies in a 4 foot radius <strong>Blast</strong> who fail to avoid the attack.</p><p>The amount of burning damage and its duration is dependent on the quality of the @ref[item.name]:</p><ul><li><p><strong>Shoddy</strong> - 2 damage for 2 rounds</p></li><li><p><strong>Standard</strong> - 3 damage for 3 rounds</p></li><li><p><strong>Fine</strong> - 4 damage for 4 rounds</p></li><li><p><strong>Superior</strong> - 6 damage for 5 rounds</p></li><li><p><strong>Masterwork</strong> - 8 damage for 6 rounds</p></li></ul>",
+          "description": "<p>You hurl the @ref[item.name], dealing @Rule[action.slight] immediate @Rule[damageType.fire] damage but causing the @Condition[burning] condition to all enemies in a 4 foot radius <strong>Blast</strong> who fail to avoid the attack.</p><p>The amount of burning damage and its duration is dependent on the quality of the @ref[item.name]:</p><ul><li><p>@Rule[quality.shoddy] - 2 damage for 2 rounds</p></li><li><p>@Rule[quality.standard] - 3 damage for 3 rounds</p></li><li><p>@Rule[quality.fine] - 4 damage for 4 rounds</p></li><li><p>@Rule[quality.superior] - 6 damage for 5 rounds</p></li><li><p>@Rule[quality.masterwork] - 8 damage for 6 rounds</p></li></ul>",
           "effects": [
             {
               "name": "Alchemist's Fire"
@@ -128,6 +128,32 @@
         "public": "<p>A bastard sword, also known as a hand-and-a-half sword, is a versatile weapon with a straight, double-edged blade around 40 inches long. This weapon is forged for both single-handed agility and two-handed power.</p>"
       }
     },
+    "Battering Snare": {
+      "name": "Battering Snare",
+      "description": {
+        "public": "<p>This snare consists of a flat rock or metal plate held in place with a spring or flexible branch.</p>"
+      },
+      "actions": {
+        "batteringSnareArm": {
+          "name": "Arm Battering Snare",
+          "description": "<p>Setting the trap places a hazard that causes its effect if triggered. The area of the trap is a circle with a radius of 2 feet.</p><p>When triggered, the creature that set the trap makes a @Rule[skill.wilderness] skill attack against the @Rule[defense.reflex] defense of the creature which triggered it. If not resisted, the flat object swings wide and smacks the creature, dealing @Rule[damageType.bludgeoning] damage. If the attack is a @Rule[dice.criticalSuccess], the creature is also @Condition[stunned] until the end of its next turn. The base damage dealt by the trap varies according to the quality of the trap.</p><ul><li><p><strong>Shoddy</strong> - 2 damage</p></li><li><p><strong>Standard</strong> - 4 damage</p></li><li><p><strong>Fine</strong> - 8 damage</p></li><li><p><strong>Superior</strong> - 12 damage</p></li><li><p><strong>Masterwork</strong> - 20 damage</p></li></ul>",
+          "regionBehavior": {
+            "name": "Trigger Battering Snare",
+            "actions": {
+              "batteringSnareTrigger": {
+                "name": "Trigger Battering Snare",
+                "description": "<p>The creature that set the trap makes a @Rule[skill.wilderness] skill attack against the @Rule[defense.reflex] defense of the creature which triggered it. If not resisted, the flat object swings wide and smacks the creature, dealing @Rule[damageType.bludgeoning] damage. If the attack is a @Rule[dice.criticalSuccess], the creature is also @Condition[stunned] until the end of its next turn.</p>",
+                "effects": [
+                  {
+                    "name": "Battering Snare"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
     "Battle Axe": {
       "name": "Battle Axe",
       "description": {
@@ -190,6 +216,44 @@
         "public": "<p>A small, round metal shield roughly the size of a dinner plate, the buckler is a duelist’s tool for deflecting blades and controlling space, worn on the forearm or gripped like a weapon.</p>"
       }
     },
+    "Burning Torch": {
+      "name": "Burning Torch",
+      "description": {
+        "public": "<p>A lit torch of oil-soaked rags wrapped around a rod of bone or another non-flammable material, shedding flickering illumination in a wide radius while held. It can be wielded as a weapon, or thrown to a distant area where it keeps burning until it is recovered.</p>"
+      },
+      "actions": {
+        "throwTorch": {
+          "name": "Throw Torch",
+          "description": "<p>You fling the @ref[item.name] not at a specific creature, but instead towards an area, creating a temporary light source at that location or possibly spreading the flames to other flammable objects.</p>"
+        }
+      }
+    },
+    "Caltrop Snare": {
+      "name": "Caltrop Snare",
+      "description": {
+        "public": "<p>This snare consists of a hidden canister of caltrops attached to a trip wire. When the snare is triggered, it flings the caltrops into the nearby area.</p>"
+      },
+      "actions": {
+        "caltropSnareArm": {
+          "name": "Arm Caltrop Snare",
+          "description": "<p>Setting the trap places a hazard that causes its effect if triggered. The area of the trap is a circle with a radius of 2 feet.</p><p>When triggered, the snare flings its caltrops and the area remains hazardous. The creature that set the trap makes a @Rule[skill.wilderness] skill attack against the @Rule[defense.reflex] defense of a creature which enters or begins its turn within the area, at most once per round. If not resisted, it deals @Rule[damageType.piercing] damage and inflicts @Condition[bleeding] and @Condition[slowed]. The bleeding damage and the duration of both conditions vary according to the quality of the trap.</p><ul><li><p><strong>Shoddy</strong> - 1 damage, 1 round</p></li><li><p><strong>Standard</strong> - 2 damage, 2 rounds</p></li><li><p><strong>Fine</strong> - 3 damage, 3 rounds</p></li><li><p><strong>Superior</strong> - 4 damage, 4 rounds</p></li><li><p><strong>Masterwork</strong> - 6 damage, 6 rounds</p></li></ul>",
+          "regionBehavior": {
+            "name": "Trigger Caltrop Snare",
+            "actions": {
+              "caltropSnareTrigger": {
+                "name": "Trigger Caltrop Snare",
+                "description": "<p>The creature that set the trap makes a @Rule[skill.wilderness] skill attack against the @Rule[defense.reflex] defense of a creature which enters or begins its turn within the area, at most once per round. If not resisted, it deals @Rule[damageType.piercing] damage and inflicts @Condition[bleeding] and @Condition[slowed].</p>",
+                "effects": [
+                  {
+                    "name": "Caltrop Snare"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
     "Candle": {
       "name": "Candle",
       "description": {
@@ -204,7 +268,7 @@
       "actions": {
         "causticPhial": {
           "name": "Caustic Phial",
-          "description": "<p>You fling the @ref[item.name], dealing @Rule[action.weakened] immediate <strong>Acid</strong> damage but causing the @Condition[corroding] condition to all enemies in a 4 foot radius <strong>Blast</strong> who fail to avoid the attack.</p><p>The amount of corroding damage and its duration is dependent on the quality of the @ref[item.name]:</p><ul><li><p><strong>Shoddy</strong> - 2 damage for 2 rounds</p></li><li><p><strong>Standard</strong> - 3 damage for 3 rounds</p></li><li><p><strong>Fine</strong> - 4 damage for 4 rounds</p></li><li><p><strong>Superior</strong> - 6 damage for 5 rounds</p></li><li><p><strong>Masterwork</strong> - 8 damage for 6 rounds</p></li></ul>",
+          "description": "<p>You fling the @ref[item.name], dealing @Rule[action.slight] immediate @Rule[damageType.acid] damage but causing the @Condition[corroding] condition to all enemies in a 4 foot radius <strong>Blast</strong> who fail to avoid the attack.</p><p>The amount of corroding damage and its duration is dependent on the quality of the @ref[item.name]:</p><ul><li><p>@Rule[quality.shoddy] - 2 damage for 2 rounds</p></li><li><p>@Rule[quality.standard] - 3 damage for 3 rounds</p></li><li><p>@Rule[quality.fine] - 4 damage for 4 rounds</p></li><li><p>@Rule[quality.superior] - 6 damage for 5 rounds</p></li><li><p>@Rule[quality.masterwork] - 8 damage for 6 rounds</p></li></ul>",
           "effects": [
             {
               "name": "Caustic Phial"
@@ -337,6 +401,12 @@
         "public": "<p>A shirt, pair of pants, undergarments, socks and shoes or boots suitable for menial labor or travel.</p>"
       }
     },
+    "Compass": {
+      "name": "Compass",
+      "description": {
+        "public": "<p>A piece of ferrous metal suspended in a liquid dial, when held parallel to the ground it provides a reasonable bearing for navigation.</p><p></p><p>This Tool grants @Advantage[2] for navigation tasks on land or at sea.</p>"
+      }
+    },
     "Cooking Oil": {
       "name": "Cooking Oil",
       "description": {
@@ -394,7 +464,7 @@
       "actions": {
         "electrochargeAmpoule": {
           "name": "Electrocharge Ampoule",
-          "description": "<p>You throw the @ref[item.name], dealing weakened <strong>Electricity </strong>damage to all enemies in the radius of the discharge who fail to avoid the attack and leaving them briefly @Condition[staggered]. The radius of the <strong>Discharge</strong> depends on the quality of the bomb:</p><ul><li><p><strong>Shoddy</strong> - 3 feet</p></li><li><p><strong>Standard</strong> - 4 feet</p></li><li><p><strong>Fine</strong> - 6 feet</p></li><li><p><strong>Superior</strong> - 8 feet</p></li><li><p><strong>Masterwork</strong> - 10 feet</p></li></ul>"
+          "description": "<p>You throw the @ref[item.name], dealing @Rule[action.slight] @Rule[damageType.electricity] damage to all enemies in the radius of the discharge who fail to avoid the attack and leaving them briefly @Condition[staggered]. The radius of the <strong>Discharge</strong> depends on the quality of the bomb:</p><ul><li><p>@Rule[quality.shoddy] - 3 feet</p></li><li><p>@Rule[quality.standard] - 4 feet</p></li><li><p>@Rule[quality.fine] - 6 feet</p></li><li><p>@Rule[quality.superior] - 8 feet</p></li><li><p>@Rule[quality.masterwork] - 10 feet</p></li></ul>"
         }
       }
     },
@@ -493,7 +563,7 @@
       "actions": {
         "frostFlask": {
           "name": "Frostdrop Phial",
-          "description": "<p>You throw the @ref[item.name], dealing weakened <strong>Cold </strong>damage to all enemies in the radius of the explosion who fail to avoid the attack and causing them to be @Condition[slowed] briefly. The radius of the <strong>Blast</strong> depends on the quality of the bomb:</p><ul><li><p><strong>Shoddy</strong> - 3 feet</p></li><li><p><strong>Standard</strong> - 4 feet</p></li><li><p><strong>Fine</strong> - 6 feet</p></li><li><p><strong>Superior</strong> - 8 feet</p></li><li><p><strong>Masterwork</strong> - 10 feet</p></li></ul>"
+          "description": "<p>You throw the @ref[item.name], dealing @Rule[action.slight] @Rule[damageType.cold] damage to all enemies in the radius of the explosion who fail to avoid the attack and causing them to be @Condition[slowed] briefly. The radius of the <strong>Blast</strong> depends on the quality of the bomb:</p><ul><li><p>@Rule[quality.shoddy] - 3 feet</p></li><li><p>@Rule[quality.standard] - 4 feet</p></li><li><p>@Rule[quality.fine] - 6 feet</p></li><li><p>@Rule[quality.superior] - 8 feet</p></li><li><p>@Rule[quality.masterwork] - 10 feet</p></li></ul>"
         }
       }
     },
@@ -531,6 +601,23 @@
               ]
             }
           }
+        }
+      }
+    },
+    "Geyser Stone": {
+      "name": "Geyser Stone",
+      "description": {
+        "public": "<p>A smooth blue stone humming with the influence of the frost rune. Hurled into a stream, pool, or spring, it makes the water erupt in a violent geyser. Favored by tricksters who want a cheap trick to look like real magic.</p>"
+      },
+      "actions": {
+        "geyserStone": {
+          "name": "Geyser Stone",
+          "description": "<p>You hurl the @ref[item.name] into water within 20 feet, and the water erupts in a 30 foot <strong>Ray</strong> in a direction of your choosing. Creatures in the ray who fail to avoid the blast suffer <strong>Bludgeoning</strong> damage and are pushed 15 feet away from the eruption. On a @Rule[dice.criticalSuccess], the target is also knocked @Condition[prone].</p><p>The base damage of the blast is dependent on the quality of the @ref[item.name]:</p><ul><li><p><strong>Shoddy</strong> - 2 damage</p></li><li><p><strong>Standard</strong> - 3 damage</p></li><li><p><strong>Fine</strong> - 4 damage</p></li><li><p><strong>Superior</strong> - 6 damage</p></li><li><p><strong>Masterwork</strong> - 8 damage</p></li></ul>",
+          "effects": [
+            {
+              "name": "Geyser Stone"
+            }
+          ]
         }
       }
     },
@@ -702,6 +789,32 @@
         "private": "<p>This is a base accessory template intended for quality upgrades and enchantment with affixes.</p>"
       }
     },
+    "Hobble Stakes": {
+      "name": "Hobble Stakes",
+      "description": {
+        "public": "<p>This snare consists of several narrow, sharpened stakes, each over a foot long, clustered together and pointing upward. Smaller creatures pass among the stakes easily, but they impale the feet of a large creature which steps on them.</p>"
+      },
+      "actions": {
+        "hobbleStakesArm": {
+          "name": "Arm Hobble Stakes",
+          "description": "<p>Setting the trap places a hazard that causes its effect if triggered. The area of the trap is a circle with a radius of 2 feet.</p><p>The trap is triggered only by a creature whose @Rule[movement.size]{Size} is 6 or greater. The creature that set the trap makes a @Rule[skill.wilderness] skill attack against the @Rule[defense.reflex] defense of the creature which triggered it. If not resisted, it deals @Rule[damageType.piercing] damage and inflicts @Condition[bleeding] and @Condition[slowed]. A creature can spend @Rule[resource.action]{3 Action} on @Action[default interact] to remove the stakes from itself or an adjacent ally, ending both conditions. The bleeding damage and the duration of both conditions vary according to the quality of the trap.</p><ul><li><p><strong>Shoddy</strong> - 1 damage, 1 round</p></li><li><p><strong>Standard</strong> - 2 damage, 2 rounds</p></li><li><p><strong>Fine</strong> - 3 damage, 3 rounds</p></li><li><p><strong>Superior</strong> - 4 damage, 4 rounds</p></li><li><p><strong>Masterwork</strong> - 6 damage, 6 rounds</p></li></ul>",
+          "regionBehavior": {
+            "name": "Trigger Hobble Stakes",
+            "actions": {
+              "hobbleStakesTrigger": {
+                "name": "Trigger Hobble Stakes",
+                "description": "<p>The creature that set the trap makes a @Rule[skill.wilderness] skill attack against the @Rule[defense.reflex] defense of the creature which triggered it, if its @Rule[movement.size]{Size} is 6 or greater. If not resisted, it deals @Rule[damageType.piercing] damage and inflicts @Condition[bleeding] and @Condition[slowed].</p>",
+                "effects": [
+                  {
+                    "name": "Hobble Stakes"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
     "Holy Symbol": {
       "name": "Holy Symbol",
       "description": {
@@ -856,7 +969,7 @@
     "Net": {
       "name": "Net",
       "description": {
-        "public": "<p>These thickly woven fibers are reinforced for use in combat to entrap and entangle even the most dangerous foes, rendering them vulnerable.</p>"
+        "public": "<p>These thickly woven fibers are reinforced for use in combat to entrap and entangle even the most dangerous foes, rendering them helpless.</p>"
       },
       "actions": {
         "net": {
@@ -873,12 +986,12 @@
     "Omniglot Decoction": {
       "name": "Omniglot Decoction",
       "description": {
-        "public": "<p>A surprisingly thin liquid that tastes earthy and herbal.</p>"
+        "public": "<p>A surprisingly thin, pale green liquid that tastes earthy and herbal. It goes down smoothly, leaving a pleasant tingling numbness across the tongue and down the throat.</p>"
       },
       "actions": {
         "omniglotDecoction": {
           "name": "Omniglot Decoction",
-          "description": "<p>When consumed, this decoction affords the drinker the fascinating ability to read, speak, and comprehend languages. Its quality determines the duration of the effect:</p><ul><li><p><strong>Shoddy</strong> - 10 minutes</p></li><li><p><strong>Standard</strong> - 1 hour</p></li><li><p><strong>Fine</strong> - 4 hours</p></li><li><p><strong>Superior</strong> - 12 hours</p></li><li><p><strong>Masterwork</strong> - 24 hours</p></li></ul>"
+          "description": "<p>The drinker can read any written language and converse fluently in languages that can be spoken aloud. The decoction's quality determines the duration of this effect:</p><ul><li><p><strong>Shoddy</strong> - 15 minutes</p></li><li><p><strong>Standard</strong> - 1 hour</p></li><li><p><strong>Fine</strong> - 4 hours</p></li><li><p><strong>Superior</strong> - 12 hours</p></li><li><p><strong>Masterwork</strong> - 24 hours</p></li></ul>"
         }
       }
     },
@@ -953,6 +1066,32 @@
         "public": "<p>The pinnacle of personal protection, plate mail encases the body in carefully fitted steel plates, offering near-complete protection while allowing impressive mobility for a trained wearer.</p>"
       }
     },
+    "Poison Barb Snare": {
+      "name": "Poison Barb Snare",
+      "description": {
+        "public": "<p>A circlet of venom-tipped barbs disguised to blend in with the nearby terrain. Once armed, a creature who steps within the trap area triggers it.</p>"
+      },
+      "actions": {
+        "poisonBarbSnareArm": {
+          "name": "Arm Poison Barb Snare",
+          "description": "<p>Setting the trap places a hazard that causes its effect if triggered. The area of the trap is a circle with a radius of 2 feet.</p><p>When triggered, the creature that set the trap makes a @Rule[skill.wilderness] skill attack against the @Rule[defense.reflex] defense of the creature which triggered it. If not resisted, the envenomed barbs bite into the creature with a @Rule[action.slight] attack, dealing @Rule[damageType.poison] damage and inflicting @Condition[poisoned]. The poison damage and duration of the condition vary according to the quality of the trap.</p><ul><li><p>@Rule[quality.shoddy] - 1 damage, 1 round</p></li><li><p>@Rule[quality.standard] - 2 damage, 2 rounds</p></li><li><p>@Rule[quality.fine] - 3 damage, 3 rounds</p></li><li><p>@Rule[quality.superior] - 4 damage, 4 rounds</p></li><li><p>@Rule[quality.masterwork] - 6 damage, 6 rounds</p></li></ul>",
+          "regionBehavior": {
+            "name": "Trigger Poison Barb Snare",
+            "actions": {
+              "poisonBarbSnareTrigger": {
+                "name": "Trigger Poison Barb Snare",
+                "description": "<p>The creature that set the trap makes a @Rule[skill.wilderness] skill attack against the @Rule[defense.reflex] defense of the creature which triggered it. If not resisted, the envenomed barbs bite into the creature with a @Rule[action.slight] attack, dealing @Rule[damageType.poison] damage and inflicting @Condition[poisoned].</p>",
+                "effects": [
+                  {
+                    "name": "Poison Barb Snare"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
     "Poison Vial": {
       "name": "Poison Vial",
       "description": {
@@ -988,7 +1127,7 @@
       "actions": {
         "potionGliding": {
           "name": "Potion of Gliding",
-          "description": "<p>For the duration of this potion's effect, its drinker benefits from the @UUID[Compendium.crucible.adversary-talents.Item.glider0000000000]{Glider} talent as if they were a creature that possessed that trait, turning what would otherwise be falls into controlled <strong>Glides</strong>.</p><p>The potion's quality determines the duration of this effect:</p><ul><li><p><strong>Shoddy</strong>- 10 minutes</p></li><li><p><strong>Standard</strong> - 1 hour</p></li><li><p><strong>Fine</strong> - 4 hours</p></li><li><p><strong>Superior</strong> - 12 hours</p></li><li><p><strong>Masterwork</strong>- 24 hours</p></li></ul>"
+          "description": "<p>For the duration of this potion's effect, its drinker benefits from the @UUID[Compendium.crucible.adversary-talents.Item.glider0000000000]{Glider} talent as if they were a creature that possessed that trait, turning what would otherwise be falls into controlled <strong>Glides</strong>.</p><p>The potion's quality determines the duration of this effect:</p><ul><li><p><strong>Shoddy</strong> - 15 minutes</p></li><li><p><strong>Standard</strong> - 1 hour</p></li><li><p><strong>Fine</strong> - 4 hours</p></li><li><p><strong>Superior</strong> - 12 hours</p></li><li><p><strong>Masterwork</strong> - 24 hours</p></li></ul>"
         },
         "fallGlide": {
           "name": "Glide",
@@ -1164,6 +1303,18 @@
         "public": "<p>With its wide, curved blade and deadly arc, the scimitar dances through battle, its edge carving through foes in sweeping, elegant strikes.</p>"
       }
     },
+    "Scrivener's Philter": {
+      "name": "Scrivener's Philter",
+      "description": {
+        "public": "<p>A small vial of pale, iridescent liquid that shifts between colors like oil on water. It pours slowly, thick as honey, and smells faintly of lamp soot and crushed mint. The taste is bitter at first, then leaves a dry, papery aftertaste on the tongue.</p>"
+      },
+      "actions": {
+        "scrivenersPhilter": {
+          "name": "Scrivener's Philter",
+          "description": "<p>The drinker benefits from the @UUID[Compendium.crucible.talent.Item.versatileTransla]{Versatile Translator} talent. The philter's quality determines the duration of this effect:</p><ul><li><p><strong>Shoddy</strong> - 15 minutes</p></li><li><p><strong>Standard</strong> - 1 hour</p></li><li><p><strong>Fine</strong> - 4 hours</p></li><li><p><strong>Superior</strong> - 12 hours</p></li><li><p><strong>Masterwork</strong> - 24 hours</p></li></ul>"
+        }
+      }
+    },
     "Scrivener's Portable Workbench": {
       "name": "Scrivener's Portable Workbench",
       "description": {
@@ -1250,7 +1401,7 @@
       "actions": {
         "readScroll": {
           "name": "Read Scroll",
-          "description": "<p>Read this spell scroll, temporarily gaining knowledge of its spellcraft components for 10 minutes.</p><p>You may only have one spell scroll effect active at a given time. Reading a different scroll replaces any current effect.</p>"
+          "description": "<p>Read this spell scroll, temporarily gaining knowledge of its spellcraft components for 1 hour.</p><p>You may only have one spell scroll effect active at a given time. Reading a different scroll replaces any current effect.</p>"
         }
       }
     },
@@ -1262,7 +1413,7 @@
       "actions": {
         "readScroll": {
           "name": "Read Scroll",
-          "description": "<p>Read this spell scroll, temporarily gaining knowledge of its spellcraft components for 10 minutes.</p><p>You may only have one spell scroll effect active at a given time. Reading a different scroll replaces any current effect.</p>"
+          "description": "<p>Read this spell scroll, temporarily gaining knowledge of its spellcraft components for 1 hour.</p><p>You may only have one spell scroll effect active at a given time. Reading a different scroll replaces any current effect.</p>"
         }
       }
     },
@@ -1274,7 +1425,7 @@
       "actions": {
         "readScroll": {
           "name": "Read Scroll",
-          "description": "<p>Read this spell scroll, temporarily gaining knowledge of its spellcraft components for 10 minutes.</p><p>You may only have one spell scroll effect active at a given time. Reading a different scroll replaces any current effect.</p>"
+          "description": "<p>Read this spell scroll, temporarily gaining knowledge of its spellcraft components for 1 hour.</p><p>You may only have one spell scroll effect active at a given time. Reading a different scroll replaces any current effect.</p>"
         }
       }
     },
@@ -1325,12 +1476,26 @@
     "Steel-Jaw Trap": {
       "name": "Steel-Jaw Trap",
       "description": {
-        "public": "<p>A particularly cruel and sharp mechanical trap designed to immobilize and kill the unwary. A saw-toothed steel ring that snaps shut when a creature steps on a pressure plate in the center</p>"
+        "public": "<p>A particularly cruel and sharp mechanical trap designed to immobilize and kill the unwary. A saw-toothed steel ring that snaps shut when a creature steps on a pressure plate in the center.</p>"
       },
       "actions": {
         "steelJawArm": {
           "name": "Arm Steel-Jaw Trap",
-          "description": "<p>Setting the trap places a dangerous hazard that deals significant damage if triggered. It must be affixed by heavy chain to an immobile object, such as a tree or spike driven into the ground. The area of the trap is a circle with a radius of 2 feet.</p><p>When triggered, the creature that set the trap makes a @Rule[skill.wilderness] skill attack against the @Rule[defense.reflex] defense of a single target which triggered the trap. If not resisted, it deals <strong>Piercing</strong> damage and applies the @Condition[restrained] condition. The base damage dealt by the trap varies according to the quality of the trap.</p><ul><li><p><strong>Shoddy</strong> - 1 damage</p></li><li><p><strong>Standard</strong> - 2 damage</p></li><li><p><strong>Fine</strong> - 4 damage</p></li><li><p><strong>Superior</strong> - 8 damage</p></li><li><p><strong>Masterwork</strong> - 16 damage</p></li></ul>"
+          "description": "<p>Setting the trap places a hazard that causes its effect if triggered. The area of the trap is a circle with a radius of 2 feet.</p><p>When triggered, the creature that set the trap makes a @Rule[skill.wilderness] skill attack against the @Rule[defense.reflex] defense of the creature which triggered it. If not resisted, it deals @Rule[damageType.piercing] damage and applies the @Condition[restrained] condition. The base damage dealt by the trap varies according to the quality of the trap.</p><ul><li><p><strong>Shoddy</strong> - 1 damage</p></li><li><p><strong>Standard</strong> - 2 damage</p></li><li><p><strong>Fine</strong> - 4 damage</p></li><li><p><strong>Superior</strong> - 8 damage</p></li><li><p><strong>Masterwork</strong> - 16 damage</p></li></ul>",
+          "regionBehavior": {
+            "name": "Trigger Steel-Jaw Trap",
+            "actions": {
+              "steelJawTrigger": {
+                "name": "Trigger Steel-Jaw Trap",
+                "description": "<p>The creature that set the trap makes a @Rule[skill.wilderness] skill attack against the @Rule[defense.reflex] defense of the creature which triggered it. If not resisted, it deals @Rule[damageType.piercing] damage and applies the @Condition[restrained] condition.</p>",
+                "effects": [
+                  {
+                    "name": "Steel-Jaw Trap"
+                  }
+                ]
+              }
+            }
+          }
         }
       }
     },
@@ -1379,17 +1544,12 @@
     "Torch": {
       "name": "Torch",
       "description": {
-        "public": "<p>Layered oil-soaked affixed around the end of a rod made of bone or another non-flammable material, an inexpensive, if inefficient, temporary lightsource. Each torch can burned for one hour before it can no longer be used.</p>"
+        "public": "<p>Oil-soaked rags wrapped around the end of a rod made of bone or another non-flammable material, an inexpensive, if inefficient, source of light. Once lit, a torch can be wielded as a weapon or thrown to light a distant area.</p>"
       },
       "actions": {
         "lightTorch": {
           "name": "Light Torch",
-          "description": "<p>You ignite the @ref[item.name], producing flickering illumination in a wide radius for one hour. The torch is consumed by this action and cannot be used again, but its light remains until it burns out.</p>",
-          "effects": [
-            {
-              "name": "Torch"
-            }
-          ]
+          "description": "<p>You ignite the @ref[item.name] and take it in a free hand as a Burning Torch, which sheds flickering illumination in a wide radius for as long as you hold it.</p>"
         }
       }
     },

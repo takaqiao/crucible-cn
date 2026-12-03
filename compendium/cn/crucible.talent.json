@@ -113,7 +113,7 @@
     },
     "Arcane Archer": {
       "name": "奥术弓手 Arcane Archer",
-      "description": "<p>你在箭术上的技巧能够塑造你的施法，部分替代传统施法中的姿势手势。</p><p>当你将<strong>投射</strong>武器作为主手武器使用时，你的@Rule[action.strike]{打击}除以@Rule[ability.dexterity]进行成长外，还以@Rule[ability.wisdom]而非@Rule[ability.strength]进行成长。</p><p>你使用@UUID[Compendium.crucible.talent.Item.gesturearrow0000]{手势：箭矢}施放的法术无视对空闲手的要求，使用你的武器射程，且该手势以@Rule[ability.wisdom]而非@Rule[ability.intellect]进行成长。</p><p>在你用投射武器进行一次<strong>打击</strong>后，你可以立即施放一个法术，使其@Rule[resource.action]消耗减少 1。</p>"
+      "description": "<p>你能将箭术融入施法，以射箭的动作代替传统施法中的部分手势。</p><p>当你以<strong>投射</strong>武器作为主手武器时，你的@Rule[action.strike]{打击}以@Rule[ability.wisdom]取代@Rule[ability.strength]作为成长属性，同时仍随@Rule[ability.dexterity]成长。</p><p>使用@UUID[Compendium.crucible.talent.Item.gesturearrow0000]{手势：箭矢}施放的法术无需空出一只手，其射程与武器相同，且该手势改为随@Rule[ability.wisdom]而非@Rule[ability.intellect]成长。</p><p>用投射武器进行一次@Rule[action.strike]后，你可以立即施放一个法术，其@Rule[resource.action]消耗减少 1。</p>"
     },
     "Armor Crusher": {
       "name": "碎甲者 Armor Crusher",
@@ -121,7 +121,7 @@
       "actions": {
         "armorCrusher": {
           "name": "碎甲者 Armor Crusher",
-          "description": "<p>你对附近的一名敌人进行一次徒手<strong>打击</strong>。如果此次攻击结果为<strong>擦击</strong>，若可以，你消耗@Rule[resource.focus]{1点专注}，造成等同于你的@Rule[ability.toughness]值的额外伤害。</p>"
+          "description": "<p>你对附近的一名敌人进行一次徒手@Rule[action.strike]。若此次攻击结果为<strong>擦击</strong>，且你有足够的专注，则消耗@Rule[resource.focus]{1 点专注}，造成等于你@Rule[ability.toughness]值的额外伤害。</p>"
         }
       }
     },
@@ -150,12 +150,17 @@
     },
     "Assassin": {
       "name": "刺客 Assassin",
-      "description": "<p>你专精于为毫无防备者带来死亡。任何针对@Condition[unaware]目标的<strong>打击</strong>或<strong>法术</strong>攻击都会变为@Rule[action.deadly]。</p><p>被你攻击命中的@Condition[unaware]生物，在<strong>战斗</strong>中直到其自己的回合之前，都无法提醒其盟友。</p>",
+      "description": "<p>你专精于夺取疏于戒备者的性命。对@Condition[unaware]目标进行@Rule[action.strike]或<strong>法术</strong>攻击时，伤害的<strong>溢出</strong>值乘以 3，无论该次攻击是否已具备@Rule[action.deadly]特性。如果目标正是你用“标记死亡”选定的生物，其<strong>护甲</strong>在抵御此次攻击时也减半。</p><p>被你命中的@Condition[unaware]生物要等到自己在<strong>战斗</strong>中的回合才能向盟友示警。</p>",
       "actions": {
         "markForDeath": {
           "name": "标记死亡 Mark For Death",
-          "description": "<p>你花费<strong>1分钟</strong>研究一个生物。进行一次关于你目标的<strong>知识检定</strong>。若成功，你会得知目标对哪些伤害类型处于<strong>易伤</strong>状态。在<strong>战斗</strong>的第一轮中，你的最低<strong>先攻</strong>值变为比你已标记目标的<strong>先攻</strong>值高1。</p><h3 class=\"divider\">试玩测试说明</h3><p>此动作尚未实现自动化。</p>",
-          "condition": "你未被观察到。"
+          "description": "<p>你花费<strong>1 分钟</strong>研究一个生物，并针对该目标进行一次<strong>知识检定</strong>。若成功，你会得知目标对哪些伤害类型具有<strong>易伤</strong>。你的最低<strong>先攻</strong>值在<strong>战斗</strong>第一轮变为比所标记目标的<strong>先攻</strong>值高一点。标记持续<strong>24 小时</strong>。</p><h3 class=\"divider\">试玩测试说明</h3><p>知识检定与先攻调整尚未实现自动化。</p>",
+          "condition": "你未被观察到。",
+          "effects": [
+            {
+              "name": "死亡标记 Marked for Death"
+            }
+          ]
         }
       }
     },
@@ -165,7 +170,7 @@
       "actions": {
         "backstab": {
           "name": "背刺 Backstab",
-          "description": "<p>你用你的武器对一个处于@Condition[flanked]状态的目标进行<strong>打击</strong>，造成@Rule[action.deadly]伤害。</p>",
+          "description": "<p>你用武器对一个处于@Condition[flanked]状态的目标进行@Rule[action.strike]，造成@Rule[action.deadly]伤害。</p>",
           "condition": "你正在攻击一个处于夹击状态的目标。"
         }
       }
@@ -196,7 +201,12 @@
     },
     "Beastmaster": {
       "name": "兽王 Beastmaster",
-      "description": "<p>你已经训练你的动物伙伴，使其能够在战斗中协助你。你的伙伴可以作为盟友战斗者参与遭遇战。</p><h3 class=\"divider\">试玩测试说明</h3><p>此天赋尚未实现自动化。</p>"
+      "description": "<p>你已经训练你的动物伙伴，使其能够在战斗中协助你。你的伙伴可以作为盟友战斗者参与遭遇战。</p><h3 class=\"divider\">试玩测试说明</h3><p>此天赋尚未实现自动化。</p>",
+      "actions": {
+        "exploitOpening": {
+          "description": "<p>你凝神寻找破绽，用武器对一名处于@Condition[flanked]状态、且正与你的伙伴交战的目标进行一次具有@Rule[action.accurate]特性的@Rule[action.strike]。</p>"
+        }
+      }
     },
     "Berserk Strike": {
       "name": "狂暴打击 Berserk Strike",
@@ -204,7 +214,7 @@
       "actions": {
         "berserkStrike": {
           "name": "狂暴打击 Berserk Strike",
-          "description": "<p>你将动能与强烈气势灌注于你的打击之中，使你的打击的<strong>伤害加值</strong>根据你已损失的@Rule[resource.health]提高。</p><ul><li><p>如果你的<strong>生命值</strong>低于 75%，你的<strong>打击</strong>造成<strong>+1 伤害</strong></p></li><li><p>如果你的<strong>生命值</strong>低于 50%，你的<strong>打击</strong>造成<strong>+2 伤害</strong></p></li><li><p>如果你的<strong>生命值</strong>低于 25%，你的<strong>打击</strong>造成<strong>+3 伤害</strong></p></li></ul><p>如果你使用的是<strong>双手持用</strong>武器，则此伤害加值翻倍。</p>"
+          "description": "<p>你借势发起猛烈的一击，已损失的@Rule[resource.health]越多，这一击的<strong>伤害加值</strong>就越高。</p><ul><li><p>如果你的<strong>生命值</strong>低于 75%，你的@Rule[action.strike]造成<strong>+1 伤害</strong></p></li><li><p>如果你的<strong>生命值</strong>低于 50%，你的@Rule[action.strike]造成<strong>+2 伤害</strong></p></li><li><p>如果你的<strong>生命值</strong>低于 25%，你的@Rule[action.strike]造成<strong>+3 伤害</strong></p></li></ul><p>如果你使用的是<strong>双手持用</strong>武器，则此伤害加值翻倍。</p>"
         }
       }
     },
@@ -266,7 +276,7 @@
     },
     "Cadence": {
       "name": "节奏 Cadence",
-      "description": "<p>你经过严格训练，能够以富有节奏的精准度连续进行一系列近战攻击。当你使用单手近战武器连续多次进行<strong>打击</strong>时，每次后续攻击都会获得可叠加的@Rule[dice.boon]{+1 恩惠骰}。</p>"
+      "description": "<p>你受过严格训练，能在近战中拿准节奏，连续出招。用单手近战武器连续多次进行@Rule[action.strike]时，每次后续攻击都会获得可叠加的@Rule[dice.boon]{+1 恩惠骰}。</p>"
     },
     "Carefree": {
       "name": "无忧无虑 Carefree",
@@ -287,11 +297,11 @@
     },
     "Clarify Intent": {
       "name": "澄清意图 Clarify Intent",
-      "description": "你运用自己的情境察觉和说服力，迅速向一名盟友传达一项行动计划。",
+      "description": "<p>凭借对局势的判断和说服他人的本领，你能迅速向一名盟友说明行动计划。</p>",
       "actions": {
         "clarifyIntent": {
           "name": "澄清意图 Clarify Intent",
-          "description": "<p>你向 <strong>12 英尺</strong>内的一名盟友说明你的意图。对该盟友的@Rule[defense.madness]进行一次@Rule[skill.diplomacy]<strong>技能</strong>攻击。若成功，他们在其下一回合内进行的动作获得 @Rule[resource.focus]{+1 专注}和 @Rule[dice.boon]{+1 恩惠骰}。</p>",
+          "description": "<p>你向<strong>12 英尺</strong>内的一名盟友说明意图。进行一次@Rule[skill.diplomacy]<strong>技能</strong>攻击，对抗该盟友的@Rule[defense.madness]。若成功，该盟友获得@Rule[resource.focus]{+1 专注}，且其下一回合内执行的动作获得@Rule[dice.boon]{+1 恩惠骰}。</p>",
           "effects": [
             {
               "name": "澄清意图 Clarify Intent"
@@ -338,7 +348,7 @@
       "actions": {
         "counterEvade": {
           "name": "反制闪避 Counter Evade",
-          "description": "<p>当你以@Rule[defense.dodge]来防御一次近战攻击时，你可以消耗@Rule[resource.focus]，用你的主手武器以降低代价进行一次<strong>打击</strong>作为反击。</p>",
+          "description": "<p>当你以@Rule[defense.dodge]防御一次近战攻击时，可以消耗@Rule[resource.focus]，用主手武器进行一次消耗降低的@Rule[action.strike]作为反击。</p>",
           "condition": "你闪避了一次来袭的近战打击。"
         }
       }
@@ -349,7 +359,7 @@
       "actions": {
         "counterRiposte": {
           "name": "反制还击 Counter Riposte",
-          "description": "<p>当你以@Rule[defense.parry]对抗一次近战攻击进行防御时，你可以作出反应并消耗@Rule[resource.focus]，以较低代价进行一次@Rule[action.accurate]的<strong>打击</strong>反击。</p>",
+          "description": "<p>当你以@Rule[defense.parry]防御一次近战攻击时，可以作出反应并消耗@Rule[resource.focus]，以一次消耗降低且具有@Rule[action.accurate]特性的@Rule[action.strike]反击。</p>",
           "condition": "你招架一次来袭的近战打击。"
         }
       }
@@ -371,7 +381,7 @@
       "actions": {
         "counterStrike": {
           "name": "反击 Counter Strike",
-          "description": "<p>当你以@Rule[defense.block]来防御一次近战攻击时，你可以消耗@Rule[resource.focus]，使用你的主手武器进行一次减耗的<strong>打击</strong>作为反击。</p>",
+          "description": "<p>当你以@Rule[defense.block]防御一次近战攻击时，可以消耗@Rule[resource.focus]，用近战武器进行一次消耗降低的@Rule[action.strike]作为反击。</p>",
           "condition": "你格挡一次来袭的近战打击。"
         }
       }
@@ -415,7 +425,7 @@
       "actions": {
         "whirlwind": {
           "name": "旋风 Whirlwind",
-          "description": "<p>你化身为一阵旋转的武器装备风暴，对射程内的每个敌人都用两把武器进行<strong>打击</strong>攻击。</p>"
+          "description": "<p>你抡起两把武器，旋风般扫过，用两把武器分别对攻击范围内的每个敌人进行@Rule[action.strike]{打击}。</p>"
         }
       }
     },
@@ -425,7 +435,7 @@
       "actions": {
         "dirtyTricks": {
           "name": "阴招 Dirty Tricks",
-          "description": "<p>你将碎屑扬向敌人的眼睛。若此次<strong>打击</strong>成功，则其陷入@Condition[blinded]，直到其下个<strong>回合</strong>结束。</p>",
+          "description": "<p>你将碎屑扬向一名敌人的双眼。若此次@Rule[action.strike]成功，对方陷入@Condition[blinded]状态，直到其下个<strong>回合</strong>结束。</p>",
           "effects": [
             {
               "name": "阴招 Dirty Tricks"
@@ -440,7 +450,7 @@
       "actions": {
         "disarmingStrike": {
           "name": "缴械打击 Disarming Strike",
-          "description": "<p>你对单个目标的@Rule[defense.reflex]防御进行一次<strong>打击</strong>。此技巧施展起来@Rule[action.difficult]，且造成@Rule[action.weakened]的伤害。若成功，目标的主手武器将<strong>脱手</strong>。</p>"
+          "description": "<p>你对单个目标进行一次@Rule[action.strike]，对抗其@Rule[defense.reflex]防御。此技巧具有@Rule[action.difficult]特性，造成@Rule[action.weakened]伤害。若成功，此次@Rule[action.disarm]攻击会让目标掉落主手武器。</p>"
         }
       }
     },
@@ -479,7 +489,7 @@
       "actions": {
         "offhandStrike": {
           "name": "副手攻击 Offhand Strike",
-          "description": "<p>在你用主手武器进行一次基础@Action[default strike]后，你立即用<strong>副手</strong>武器进行一次降低消耗的后续<strong>打击</strong>。</p>"
+          "description": "<p>用主手武器进行一次基础@Action[default strike]后，你立即用<strong>副手</strong>武器进行一次消耗降低的后续@Rule[action.strike]。</p>"
         }
       }
     },
@@ -507,7 +517,7 @@
       "actions": {
         "executionersStrike": {
           "name": "刽子手的打击 Executioner's Strike",
-          "description": "<p>你用一把双手持用的武器施展一次<strong>打击</strong>。若你的攻击成功，且你的对手当前@Rule[resource.health]低于其最大值的一半，则该打击变为@Rule[action.deadly]，你的对手还会陷入@Condition[bleeding]状态，持续<strong>3轮</strong>；在每一轮中，其都会额外受到等同于你@Rule[ability.strength]值的伤害。</p>",
+          "description": "<p>你用双手持用的武器进行一次@Rule[action.strike]。若攻击成功，且对手当前的@Rule[resource.health]低于其最大值的一半，则此次打击具有@Rule[action.deadly]特性，对手还会陷入@Condition[bleeding]状态，持续<strong>3 轮</strong>，每轮受到等于你@Rule[ability.strength]值的额外伤害。</p>",
           "effects": [
             {
               "name": "刽子手的打击 Executioner's Strike"
@@ -529,7 +539,7 @@
     },
     "Eye of the Storm": {
       "name": "风暴之眼 Eye of the Storm",
-      "description": "<p>在你@Action[default delay]自己的回合后，若你对本轮中因你让其先于你行动的敌人进行任何<strong>打击</strong>或<strong>法术</strong>攻击，则获得@Rule[dice.boon]{+2恩惠骰}。</p>"
+      "description": "<p>当你@Action[default delay]自己的回合后，若某个敌人因此在本轮先于你行动，你对其发动的任何@Rule[action.strike]或<strong>法术</strong>攻击都获得@Rule[dice.boon]{+2 恩惠骰}。</p>"
     },
     "Fan of Arrows": {
       "name": "箭雨扇射 Fan of Arrows",
@@ -547,7 +557,7 @@
       "actions": {
         "feintingStrike": {
           "name": "佯攻打击 Feinting Strike",
-          "description": "<p>你用主手武器佯攻，对目标的@Rule[defense.reflex]防御进行一次@Rule[skill.deception]攻击。你立即用你的<strong>副手</strong>武器进行一次<strong>打击</strong>。</p><p>如果你的欺瞒成功，你的<strong>打击</strong>获得@Rule[dice.boon]{+2 恩惠骰}，并额外造成<strong>+6 伤害</strong>。</p>"
+          "description": "<p>你用主手武器佯攻，进行一次@Rule[skill.deception]攻击，对抗目标的@Rule[defense.reflex]防御。随后立即用<strong>副手</strong>武器进行一次@Rule[action.strike]。</p><p>若佯攻成功，这次@Rule[action.strike]获得@Rule[dice.boon]{+2 恩惠骰}，并额外造成<strong>+6 伤害</strong>。</p>"
         }
       }
     },
@@ -557,17 +567,17 @@
       "actions": {
         "ferociousLeap": {
           "name": "凶猛飞跃 Ferocious Leap",
-          "description": "<p>你<strong>跳跃</strong>至多<strong>10英尺</strong>，并对你落地点近战范围内的一名敌人进行一次<strong>打击</strong>。你的移动无视困难地形，且不会被敌方生物屏蔽。</p>"
+          "description": "<p>你<strong>跳跃</strong>至多<strong>10 英尺</strong>，对落地点近战范围内的一名敌人进行一次@Rule[action.strike]。此次移动无视困难地形，敌方生物也无法挡住你的去路。</p>"
         }
       }
     },
     "Flaming Arrow": {
       "name": "火焰箭 Flaming Arrow",
-      "description": "<p>你花时间点燃并射出一支覆有易燃沥青的箭矢。这一击耗时更久，但无论对生物还是建筑都能造成极大伤害。</p>",
+      "description": "<p>你花时间点燃一支涂了易燃沥青的箭，再将它射出。这样射箭慢了些，但有些生物和建筑经得起普通箭头，却扛不住箭上的火焰。</p>",
       "actions": {
         "flamingArrow": {
           "name": "火焰箭 Flaming Arrow",
-          "description": "<p>你使用一把<strong>投射</strong>武器进行一次@Rule[action.empowered]远程打击，并在命中时造成<strong>火焰</strong>伤害。</p>"
+          "description": "<p>你以@Rule[action.projectile]武器发动一次@Rule[action.empowered]远程打击，命中时造成@Rule[damageType.fire]伤害。</p>"
         }
       }
     },
@@ -592,7 +602,7 @@
       "actions": {
         "flurry": {
           "name": "连击 Flurry",
-          "description": "<p>你用每把武器各进行两次<strong>打击</strong>，但每次打击都是@Rule[action.difficult]的。</p>"
+          "description": "<p>你用每把武器各进行两次@Rule[action.strike]，每次打击都具有@Rule[action.difficult]特性。</p>"
         }
       }
     },
@@ -602,13 +612,13 @@
       "actions": {
         "flyingKick": {
           "name": "飞踢 Flying Kick",
-          "description": "<p>沿直线向前<strong>移动</strong>至少 <strong>3 英尺</strong>、至多不超过你的@Rule[movement.stride]，并以一次@Rule[action.empowered]<strong>打击</strong>踢向一名敌人。</p>"
+          "description": "<p>执行此@Rule[action.movement]动作时，沿直线向前移动至少 <strong>3 英尺</strong>，最远可达你的@Rule[movement.stride]，然后踢向一名敌人，发动一次@Rule[action.empowered]@Rule[action.strike]。</p>"
         }
       }
     },
     "Focused Anticipation": {
       "name": "专注预判 Focused Anticipation",
-      "description": "<p>预判带来果断行动。当你在战斗的一轮中拥有最高的<strong>先攻</strong>值时，你获得@Rule[resource.focus]{+1 专注}。</p><p></p>"
+      "description": "<p>预判带来果断行动。当你在一轮战斗中的<strong>先攻</strong>值最高时，你获得@Rule[resource.focus]{+1 专注}。</p>"
     },
     "Fulcrum": {
       "name": "支点 Fulcrum",
@@ -679,7 +689,7 @@
     },
     "Gesture: Strike": {
       "name": "手势：打击 Gesture: Strike",
-      "description": "<p>你以<strong>符文</strong>的奥术精华强化一次近距离直接攻击，用你已装备的武器进行一次<strong>打击</strong>。</p><p>该<strong>打击</strong>手势按@Rule[ability.strength]成长，并根据你所用武器造成伤害，但其伤害类型为所融入<strong>符文</strong>的类型。此手势不需要任何空闲手，且基础消耗为<strong>1专注</strong>，另加你武器<strong>打击</strong>的@Rule[resource.action]消耗。</p>"
+      "description": "<p>你以<strong>符文</strong>的奥术精华强化一次近距离直接攻击，用已装备的武器进行一次@Rule[action.strike]。</p><p><strong>打击</strong>手势随@Rule[ability.strength]成长。伤害值取决于所用的武器，伤害类型则取决于融入的<strong>符文</strong>。此手势无需空手施放。除武器@Rule[action.strike]所需的@Rule[resource.action]外，还要支付<strong>1 点专注</strong>的基础消耗。</p>"
     },
     "Gesture: Ward": {
       "name": "手势：防护 Gesture: Ward",
@@ -687,7 +697,7 @@
     },
     "Gladiator": {
       "name": "角斗士 Gladiator",
-      "description": "<p>每<strong>轮</strong>一次，你可以进行一次@Rule[action.reaction]，其中包含一次<strong>打击</strong>攻击，且无需花费任何@Rule[resource.focus]。</p>"
+      "description": "<p>每<strong>轮</strong>一次，你可以发动一次包含@Rule[action.strike]的@Rule[action.reaction]，无需消耗@Rule[resource.focus]。</p>"
     },
     "Hamstring": {
       "name": "断筋打击 Hamstring",
@@ -695,7 +705,7 @@
       "actions": {
         "hamstring": {
           "name": "断筋打击 Hamstring",
-          "description": "<p>你进行一次<strong>打击</strong>攻击，此攻击为@Rule[action.difficult]，但若成功，则会施加@Condition[slowed]状态，持续<strong>3 轮</strong>。</p>",
+          "description": "<p>你进行一次具有@Rule[action.difficult]特性的@Rule[action.strike]。若成功，目标陷入@Condition[slowed]状态，持续<strong>3 轮</strong>。</p>",
           "effects": [
             {
               "name": "断筋打击 Hamstring"
@@ -710,7 +720,7 @@
       "actions": {
         "headbutt": {
           "name": "头槌 Headbutt",
-          "description": "<p>对相邻敌人的@Rule[defense.fortitude]防御进行一次徒手<strong>打击</strong>。如果你的<strong>先攻</strong>高于你的目标，则此次攻击获得@Rule[dice.boon]{+1 恩惠骰}。</p><p>此次攻击是@Rule[action.difficult]的，且只造成@Rule[action.weakened]伤害，但如果成功，则会使其陷入 @Condition[staggered]，持续<strong>1 轮</strong>。</p><p>此行动始终使用<strong>徒手</strong>武器，即使你的武器槽位已被其他武器占用也是如此。</p>",
+          "description": "<p>你进行一次徒手@Rule[action.strike]，对抗一名相邻敌人的@Rule[defense.fortitude]防御。若你的<strong>先攻</strong>高于目标，则此次攻击获得@Rule[dice.boon]{+1 恩惠骰}。</p><p>此次攻击具有@Rule[action.difficult]特性，且只造成@Rule[action.slight]伤害。若成功，目标陷入@Condition[staggered]状态，持续<strong>1 轮</strong>。</p><p>此动作始终使用<strong>徒手</strong>武器，即使你的武器槽位都已占用。</p>",
           "effects": [
             {}
           ]
@@ -738,15 +748,11 @@
     },
     "Impenetrable Guard": {
       "name": "坚不可摧的守卫 Impenetrable Guard",
-      "description": "<p>你的防御让攻击者难以找到你防守中的破绽，因而受挫。当敌人对你进行的<strong>打击</strong>结果为@Rule[defense.block]或<strong>擦身一击</strong>时，该敌人在其下一次对你进行的<strong>打击</strong>上承受@Rule[dice.bane]{+1祸骰}。</p>"
+      "description": "<p>攻击者苦于找不到你的防守破绽，难免受挫。若敌人对你的@Rule[action.strike]结果为@Rule[defense.block]或<strong>擦击</strong>，该敌人下次对你进行@Rule[action.strike]时承受@Rule[dice.bane]{+1 祸骰}。</p>"
     },
     "Impetus": {
       "name": "动因 Impetus",
       "description": "<p>你很擅长利用他人思考缓慢这一点。若你在某个<strong>战斗</strong>轮次的<strong>先攻</strong>顺序中位列第一，你获得 +1 当前和最大@Rule[resource.action]。</p>"
-    },
-    "Inexorable Flame": {
-      "name": "无情之火焰 Inexorable Flame",
-      "description": "<p>你认识到火焰能够以不可避免且无法阻挡的态势蔓延。你对<strong>火焰符文</strong>的使用改为随@Rule[ability.wisdom]而非@Rule[ability.intellect]成长。</p>"
     },
     "Inflection: React": {
       "name": "屈折：反应 Inflection: React",
@@ -766,7 +772,7 @@
     },
     "Inflection: Elude": {
       "name": "屈折：遁避 Inflection: Elude",
-      "description": "<p>强化一个法术，使敌人更难以对其施放进行反击。无论该法术的结果如何，此法术都不会提供任何进行涉及<strong>打击</strong>攻击的反应机会。</p>"
+      "description": "<p>强化一个法术，使敌人更难在你施放时还击。无论施法结果如何，此法术都不会给敌人发动含有@Rule[action.strike]{打击}的反应的机会。</p>"
     },
     "Inflection: Extend": {
       "name": "屈折：延展 Inflection: Extend",
@@ -774,7 +780,7 @@
     },
     "Inflection: Negate": {
       "name": "屈折：否定 Inflection: Negate",
-      "description": "<p>反转一个法术的效果。一个通常会治疗目标的@Spell[life.touch]法术会变为@Spell[life.touch.negate]法术，改为造成<strong>毒素</strong>伤害。一个通常会提高对<strong>腐化</strong>伤害抗性的@Spell[death.ward]法术会变为@Spell[death.ward.negate]法术，改为对一名敌人施加对<strong>腐化</strong>伤害的易伤。</p><section class=\"construction\"><p>否定屈折的效果在试玩测试 1 中尚未自动化。此屈折作为施法系统预期方向的示例而被收录。</p></section>"
+      "description": "<p>反转法术的效果。若一个法术的手势本会对目标造成伤害，该法术改为平息自身所属的元素。针对每个目标，找出其所受的、与法术伤害类型相同的所有持续伤害效果，以其中最低的<strong>移除 DC</strong> 进行一次检定。凡移除 DC 低于检定结果的此类效果，均告结束。@Spell[flame.touch.negate]法术能熄灭<strong>燃烧</strong>，@Spell[life.touch.negate]法术能清除<strong>中毒</strong>。</p><p>@Spell[death.aspect.negate]法术会变成诅咒，使目标对<strong>腐化</strong>伤害产生易伤。</p><h3 class=\"divider\">试玩测试说明</h3><p>否定屈折目前还无法改变防护、创造、召唤、感知、灵气或打击手势。</p>"
     },
     "Inflection: Pull": {
       "name": "屈折：拉拽 Inflection: Pull",
@@ -790,7 +796,7 @@
     },
     "Inquisitor": {
       "name": "审判官 Inquisitor",
-      "description": "<p>你是对抗魔法使用者战斗方面的专家，受训于保存体力、并在精确的时机出手以阻挠咒语。</p><p>你的@Action[default reactiveStrike]消耗额外减少 @Rule[resource.action]{1 点动作}，但始终消耗 @Rule[resource.focus]{1 点专注}。当你为回应敌人施法而对其进行<strong>打击</strong>时，命中会从该敌人身上抽走@Rule[resource.focus]{1 点专注}并返还给你；若造成@Rule[dice.criticalSuccess]{暴击}，其法术会被打断，魔法就此消散。</p>",
+      "description": "<p>你深谙如何与施法者交手。你受过训练，懂得保存体力，在对手念咒时抓准时机出击。</p><p>你的@Action[default reactiveStrike]消耗额外减少@Rule[resource.action]{1 点动作}，但始终消耗@Rule[resource.focus]{1 点专注}。当你以@Rule[action.strike]反击正在施法的敌人时，若命中，该敌人失去@Rule[resource.focus]{1 点专注}，你也收回自己消耗的专注。若造成@Rule[dice.criticalSuccess]{暴击}，则打断该敌人的施法，使魔法消散。</p>",
       "actions": {
         "abjure": {
           "name": "祛魔 Abjure",
@@ -819,7 +825,7 @@
     },
     "Intellectual Superiority": {
       "name": "智识优越 Intellectual Superiority",
-      "description": "<p>有时候，周围其他人的思考之缓慢简直令人惊叹。对<strong>先攻</strong>顺序中排在你之后的敌人进行任何<strong>打击</strong>或<strong>法术</strong>攻击时，你获得@Rule[dice.boon]{+1 恩惠骰}。</p>"
+      "description": "<p>有时，旁人思考之慢实在让你惊叹。对<strong>先攻</strong>顺序排在你之后的敌人进行@Rule[action.strike]或<strong>法术</strong>攻击时，你获得@Rule[dice.boon]{+1 恩惠骰}。</p>"
     },
     "Intercept": {
       "name": "拦截 Intercept",
@@ -879,7 +885,7 @@
     },
     "Iron Resolve": {
       "name": "钢铁意志 Iron Resolve",
-      "description": "<p>你的身体韧性让你过于强健，不会被一次强力打击严重影响。对你进行的<strong>打击</strong>的@Rule[dice.criticalSuccessThreshold]提高 +1，使你更难被重击命中。</p>"
+      "description": "<p>你体格强韧，足以扛住敌人的重击。敌人对你进行@Rule[action.strike]{打击}时，@Rule[dice.criticalSuccessThreshold]提高 +1，使其更难对你造成暴击。</p>"
     },
     "Irrepressible Spirit": {
       "name": "不屈灵魂 Irrepressible Spirit",
@@ -918,7 +924,7 @@
       "actions": {
         "legSweep": {
           "name": "扫腿 Leg Sweep",
-          "description": "<p>你用你的主手武器进行一次<strong>打击</strong>攻击。此技巧执行起来@Rule[action.difficult]，且造成的伤害减少，但如果成功，会使你的目标@Condition[prone]。</p>",
+          "description": "<p>你用主手武器进行一次@Rule[action.strike]。此技巧具有@Rule[action.difficult]特性，造成@Rule[action.slight]伤害。若成功，目标陷入@Condition[prone]状态。</p>",
           "effects": [
             {
               "name": "扫腿 Leg Sweep"
@@ -941,7 +947,7 @@
       "actions": {
         "markPrey": {
           "name": "标记猎物 Mark Prey",
-          "description": "<p>你使用特殊射击进行<strong>打击</strong>。如果你的攻击成功，目标在接下来的 <strong>3 轮</strong>内处于@Condition[exposed]状态。</p>",
+          "description": "<p>你以特殊的射击手法进行一次@Rule[action.strike]。若攻击成功，目标陷入@Condition[exposed]状态，持续<strong>3 轮</strong>。</p>",
           "effects": [
             {
               "name": "已标记 Marked"
@@ -978,11 +984,11 @@
     },
     "Monk": {
       "name": "武僧 Monk",
-      "description": "<p>你将僧侣式的修行纪律与武术专长融为一体，在和谐中平衡进攻与防御。</p><p>当你处于<strong>无甲</strong>状态时，你的@Rule[defense.reflex]和@Rule[defense.willpower]防御获得+2加值。</p><p>当你处于<strong>徒手</strong>状态时，你可以使用<strong>双拳连击</strong>动作。</p>",
+      "description": "<p>你兼具僧侣的自律与武者的身手，能将敏锐的洞察和出招的速度化为每一击的力道。</p><p>你的<strong>徒手</strong>打击随@Rule[ability.dexterity]和@Rule[ability.wisdom]成长。</p><p><strong>徒手</strong>时，你可以使用<strong>双拳连击</strong>动作。</p>",
       "actions": {
         "doublePunch": {
           "name": "双拳连击 Double Punch",
-          "description": "<p>你在眨眼之间打出两次<strong>打击</strong>，用双臂出拳。</p>"
+          "description": "<p>你双拳齐出，眨眼间便发动两次@Rule[action.strike]。</p>"
         }
       }
     },
@@ -1029,7 +1035,7 @@
       "actions": {
         "coveringFire": {
           "name": "掩护射击 Covering Fire",
-          "description": "<p>你可以使用@Rule[action.reaction]发动一次针对该敌人的远程<strong>打击</strong>。若触发此反应的动作是法术，造成@Rule[dice.criticalSuccess]{暴击}时，该法术被打断，魔法随之失效。指向自身且并非法术的动作（例如@Action[default move]或@Action[default defend]）不会触发此<strong>反应</strong>；此反应每<strong>轮</strong>仅可使用一次。</p>",
+          "description": "<p>你可以用一个@Rule[action.reaction]对该敌人发动一次远程@Rule[action.strike]。若触发动作是法术，造成@Rule[dice.criticalSuccess]{暴击}便会打断施法，使魔法消散。以自身为目标的非法术动作（例如@Action[default move]或@Action[default defend]）不会触发此<strong>反应</strong>。此反应每<strong>轮</strong>限用一次。</p>",
           "condition": "你能看见的敌人施放法术，或采取了以自身以外生物为目标的动作。"
         }
       }
@@ -1050,11 +1056,11 @@
     },
     "Penetrating Shot": {
       "name": "穿透射击 Penetrating Shot",
-      "description": "你装填了一种特殊弹药，造成的伤害较低，但会直接贯穿一整列目标。",
+      "description": "你装填一种特殊弹药，造成@Rule[action.weakened]伤害，但能径直贯穿一整列目标。",
       "actions": {
         "penetratingShot": {
           "name": "穿透射击 Penetrating Shot",
-          "description": "<p>你射出一发子弹，沿直线贯穿多个目标。</p>"
+          "description": "<p>你射出一发@Rule[action.weakened]的弹药，沿直线贯穿多个目标。</p>"
         }
       }
     },
@@ -1068,7 +1074,7 @@
       "actions": {
         "pinningShot": {
           "name": "钉射 Pinning Shot",
-          "description": "<p>你从远处进行<strong>打击</strong>。此次攻击为@Rule[action.difficult]，不过若命中目标，目标会陷入@Condition[restrained]，直到其下个<strong>回合</strong>结束。</p>",
+          "description": "<p>你从远处发动@Rule[action.strike]。此次攻击具有@Rule[action.difficult]特性，但若命中，目标会陷入@Condition[restrained]，直到其下个<strong>回合</strong>结束。</p>",
           "effects": [
             {
               "name": "钉射 Pinning Shot"
@@ -1093,7 +1099,7 @@
     },
     "Poisoner": {
       "name": "下毒者 Poisoner",
-      "description": "<p>你可以对造成<strong>挥砍</strong>或<strong>穿刺</strong>伤害的武器施加<strong>中毒</strong>。每当你造成<strong>毒素</strong>伤害时，你会额外造成 +2 伤害；你的<strong>打击</strong>在造成@Rule[resource.health]伤害的@Rule[dice.criticalSuccess]{暴击}时会施加@Condition[poisoned]状态。</p>",
+      "description": "<p>你可以将<strong>毒药</strong>涂在造成<strong>挥砍</strong>或<strong>穿刺</strong>伤害的武器上。每当你造成<strong>毒素</strong>伤害时，伤害额外 +2。你的@Rule[action.strike]{打击}若造成@Rule[dice.criticalSuccess]{暴击}并对目标的@Rule[resource.health]造成伤害，还会使目标陷入@Condition[poisoned]状态。</p>",
       "actions": {
         "poisonBlades": {
           "name": "毒刃 Poison Blades",
@@ -1138,7 +1144,7 @@
       "actions": {
         "scathingMockery": {
           "name": "尖刻嘲弄 Scathing Mockery",
-          "description": "<p>你用一句尖刻的妙语夸大对手的缺点，即兴进行一次@Rule[skill.performance]技能攻击，对抗目标的@Rule[defense.willpower]。若@Rule[dice.success]，目标受到少量<strong>灵能</strong>伤害，损失@Rule[resource.morale]。</p><p>若@Rule[dice.criticalSuccess]，目标还会陷入@Condition[enraged]状态，持续<strong>1 轮</strong>。</p>",
+          "description": "<p>你即兴说出一句尖刻的妙语，夸大对手的缺点。进行一次@Rule[skill.performance]技能攻击，对抗目标的@Rule[defense.willpower]。若@Rule[dice.success]，对目标的@Rule[resource.morale]造成@Rule[action.slight]的@Rule[damageType.psychic]伤害。</p><p>若@Rule[dice.criticalSuccess]，目标还会陷入@Condition[enraged]状态，持续<strong>1 轮</strong>。</p>",
           "condition": "你的目标能听见并理解你。",
           "effects": [
             {}
@@ -1290,7 +1296,7 @@
     },
     "Rune: Soul": {
       "name": "符文：灵魂 Rune: Soul",
-      "description": "<p>一种有序的创造与精神本质之力。<strong>灵魂</strong>符文支配着灵魂在生命与死亡间的基本流转，并与知性、人格及心理健康等事务相关。</p><p><strong>灵魂</strong>符文以 @Rule[ability.presence] 进行成长，能够提供 <strong>恢复</strong> 以恢复@Rule[resource.morale]。特殊情况下，它也可用于造成由 @Rule[defense.willpower] 抵抗的 <strong>灵能</strong> 伤害。它与混沌的 <strong>湮灭</strong> 符文相对立。</p>",
+      "description": "<p>一种源于创造与精神精华的有序力量。<strong>灵魂</strong>符文支配着灵魂在生与死之间的流转，与智慧、人格和心理健康息息相关。</p><p><strong>灵魂</strong>符文随@Rule[ability.presence]成长，可以<strong>恢复</strong>@Rule[resource.morale]。特殊情况下，它也能造成<strong>虚空</strong>伤害，由@Rule[defense.willpower]抵抗。它与混沌的<strong>湮灭</strong>符文相对立。</p>",
       "actions": {
         "evoke": {
           "name": "引发 Evoke",
@@ -1308,7 +1314,7 @@
       "actions": {
         "ruthlessMomentum": {
           "name": "无情动量 Ruthless Momentum",
-          "description": "<p>击败一名敌人后，你立即移动至多等同于你的@Rule[movement.stride]的距离，并<strong>打击</strong>另一名你在此移动中从其身旁经过、或在移动结束时与其相邻的敌人。</p>",
+          "description": "<p>击败一名敌人后，你立即移动，距离不超过你的@Rule[movement.stride]。对另一名敌人进行@Rule[action.strike]，目标须是你在此次移动中从其身旁经过，或在移动结束时与你相邻的敌人。</p>",
           "condition": "你用一次近战攻击使一名敌人失能。"
         }
       }
@@ -1319,7 +1325,7 @@
     },
     "Safecracker": {
       "name": "保险箱窃贼 Safecracker",
-      "description": "<p>你擅长解除陷阱和撬锁的技艺。你在以@Rule[skill.stealth]检定来停用装置或打开锁时，获得@Rule[dice.boon]{+1 恩惠骰}。</p>"
+      "description": "<p>你擅长解除陷阱和开锁。你进行@Rule[skill.stealth]检定以停用装置或开锁时，获得@Rule[dice.boon]{+2 恩惠骰}。</p>"
     },
     "Seasoned Veteran": {
       "name": "老练老兵 Seasoned Veteran",
@@ -1365,11 +1371,11 @@
     },
     "Shield Charge": {
       "name": "盾牌冲锋 Shield Charge",
-      "description": "<p>一种防御技巧，你向前猛冲，以撞击与推挤将敌人从你的路径上逼开。你以直线冲锋最多<strong>20英尺</strong>，并对路径上每个接连遭遇的敌人各进行一次副手盾牌<strong>打击</strong>。</p>",
+      "description": "<p>施展这项防御技巧时，你向前猛冲，将挡路的敌人撞开。你沿直线冲锋最多 <strong>20 英尺</strong>，用副手的盾牌对沿途遇到的每个敌人依次发动一次@Rule[action.strike]。</p>",
       "actions": {
         "shieldCharge": {
           "name": "盾牌冲锋 Shield Charge",
-          "description": "<p>你沿直线向前冲锋，穿过你遇到的任何生物所占据的空间，并对沿途每个接连遭遇的敌人进行一次<strong>打击</strong>。任何被此次攻击@Rule[dice.criticalSuccess]{重击命中}的生物都可能被推入由你选择的相邻空间。你的冲锋不能结束在与另一生物相同的空间内。</p>"
+          "description": "<p>你沿直线向前冲锋，穿过沿途所有生物占据的空间，并对遇到的每个敌人依次发动一次@Rule[action.strike]。若此次攻击对某个生物造成@Rule[dice.criticalSuccess]{暴击}，你可以将其推入一个由你选择的相邻空间。冲锋结束时，你不能与其他生物占据同一空间。</p>"
         }
       }
     },
@@ -1412,7 +1418,7 @@
     },
     "Spellblade": {
       "name": "咒刃 Spellblade",
-      "description": "<p>你是一名奥术战士，能够在战斗中结合<strong>打击</strong>与<strong>法术</strong>，同时依靠武艺与奥术技巧。你武器装备的实体打击部分替代了传统施法中的躯体手势。</p><p>当你以一把<strong>近战</strong>武器作为主手武器进行持用时，你使用<strong>手势：打击</strong>施放的法术可获得该武器的伤害加值。</p><p>在你以一把近战武器执行一次<strong>打击</strong>后，你可以立即施放一个其@Rule[resource.action]消耗减少 1 的法术。</p>"
+      "description": "<p>你是一名奥术战士，能在战斗中结合武艺与奥术，将@Rule[action.strike]与<strong>法术</strong>融为一体。挥动武器的动作可以代替传统施法中的部分手势。</p><p>当你以<strong>近战</strong>武器作为主手武器时，使用<strong>手势：打击</strong>施放的法术可获得该武器的伤害加值。</p><p>用近战武器进行一次@Rule[action.strike]后，你可以立即施放一个法术，其@Rule[resource.action]消耗减少 1。</p>"
     },
     "Spellmute": {
       "name": "法术静默者 Spellmute",
@@ -1443,7 +1449,7 @@
     },
     "Strike First": {
       "name": "先发制人 Strike First",
-      "description": "<p>先开枪，后提问。对任何先攻值低于你的敌人进行的<strong>打击</strong>或<strong>法术</strong>攻击时，你获得@Rule[dice.boon]{+1 恩惠骰}。</p>"
+      "description": "<p>先开枪，后提问。对先攻值低于你的敌人进行@Rule[action.strike]或<strong>法术</strong>攻击时，你获得@Rule[dice.boon]{+1 恩惠骰}。</p>"
     },
     "Strong Grip": {
       "name": "强力握持 Strong Grip",
@@ -1455,7 +1461,7 @@
       "actions": {
         "stunningStrike": {
           "name": "震慑打击 Stunning Strike",
-          "description": "<p>你<strong>打击</strong>敌人的一个关键压点，若成功，则使其陷入@Rule[condition.stunned]状态，持续<strong>1 轮</strong>。</p>",
+          "description": "<p>你对敌人的要害发动@Rule[action.strike]。若成功，敌人陷入@Rule[condition.stunned]状态，持续<strong>1 轮</strong>。</p>",
           "effects": [
             {
               "name": "震慑打击 Stunning Strike"
@@ -1474,7 +1480,7 @@
       "actions": {
         "sunderingStrike": {
           "name": "粉碎打击 Sundering Strike",
-          "description": "<p>你用一件以@Rule[ability.strength]成长的武器进行一次<strong>打击</strong>；若成功，则对目标施加@Condition[exposed]状态，持续<strong>3 轮</strong>。此次攻击执行起来@Rule[action.difficult]，且造成@Rule[action.weakened]伤害。</p>",
+          "description": "<p>你用一把随@Rule[ability.strength]成长的武器进行一次@Rule[action.strike]。若成功，目标陷入@Condition[exposed]状态，持续<strong>3 轮</strong>。此次攻击具有@Rule[action.difficult]特性，造成@Rule[action.weakened]伤害。</p>",
           "effects": [
             {
               "name": "破损的护甲 Sundered Armor"
@@ -1489,7 +1495,7 @@
     },
     "Swashbuckler": {
       "name": "侠客 Swashbuckler",
-      "description": "<p>你的勇武激励盟友，震慑敌人。当你@Rule[defense.dodge]或@Rule[defense.parry]一次<strong>打击</strong>时，攻击者失去的@Rule[resource.morale]等同于你的@Rule[ability.presence]属性。当你造成一次@Rule[dice.criticalSuccess]{暴击}时，所有<strong>30 英尺</strong>内能看见你的盟友获得的@Rule[resource.morale]等同于你的@Rule[ability.presence]属性。</p>"
+      "description": "<p>你的胆气鼓舞盟友，也令敌人畏缩。当你@Rule[defense.dodge]或@Rule[defense.parry]一次@Rule[action.strike]时，攻击者失去的@Rule[resource.morale]等于你的@Rule[ability.presence]属性值。当你造成@Rule[dice.criticalSuccess]{暴击}时，<strong>30 英尺</strong>内所有能看见你的盟友都获得@Rule[resource.morale]，数量等于你的@Rule[ability.presence]属性值。</p>"
     },
     "Swipe": {
       "name": "挥击 Swipe",
@@ -1497,7 +1503,7 @@
       "actions": {
         "swipe": {
           "name": "挥击 Swipe",
-          "description": "<p>你对两个相邻的敌人进行一次<strong>打击</strong>，用你巨型武器的一次挥击同时攻击他们两者。</p>"
+          "description": "<p>你对两个相邻的敌人进行一次@Rule[action.strike]，挥动巨型武器，一击同时攻向两者。</p>"
         }
       }
     },
@@ -1553,7 +1559,7 @@
       "actions": {
         "twinnedShot": {
           "name": "双生射击 Twinned Shot",
-          "description": "<p>你凝神一次搭上两枚投射物，对同一个目标同时进行两次<strong>打击</strong>。</p>"
+          "description": "<p>你凝神一次搭上两枚投射物，同时对同一目标发动两次@Rule[action.strike]{打击}。</p>"
         }
       }
     },
@@ -1587,11 +1593,11 @@
     },
     "Uppercut": {
       "name": "上勾拳 Uppercut",
-      "description": "<p>一种双手持用武器的技巧，你向上挥动武器，并在武器回摆时进行第二次<strong>打击</strong>。</p>",
+      "description": "<p>这是一种重型武器技巧。你向上挥动重型武器，借回摆之势进行第二次@Rule[action.strike]。</p>",
       "actions": {
         "uppercut": {
           "name": "上勾拳 Uppercut",
-          "description": "<p>在一次未@Rule[dice.criticalFailure]{严重失误}的基础@Action[default strike]之后，你以更低的@Rule[resource.action]消耗用武器的回摆再次<strong>打击</strong>同一目标。</p>"
+          "description": "<p>若你的基础@Action[default strike]未出现@Rule[dice.criticalFailure]{严重失误}，你便借武器回摆之势，再次@Rule[action.strike]同一目标，此次攻击的@Rule[resource.action]消耗降低。</p>"
         }
       }
     },
@@ -1624,7 +1630,7 @@
     },
     "Weak Points": {
       "name": "弱点 Weak Points",
-      "description": "<p>你能识别出攻击敌人弱点的时机。使用随@Rule[ability.dexterity]成长的武器攻击处于@Condition[unaware]、@Condition[flanked]或@Condition[exposed]状态的目标时，你的任何<strong>打击</strong>都获得 +2 伤害。</p>"
+      "description": "<p>你能抓住时机攻击敌人的弱点。使用随@Rule[ability.dexterity]成长的武器攻击处于@Condition[unaware]、@Condition[flanked]或@Condition[exposed]状态的目标时，你的每次@Rule[action.strike]都获得 +2 伤害。</p>"
     },
     "Wildspeaker": {
       "name": "荒野言者 Wildspeaker",
@@ -1642,7 +1648,7 @@
       "actions": {
         "zealousSmite": {
           "name": "热忱惩击 Zealous Smite",
-          "description": "<p>你使用一把基于@Rule[ability.strength]的武器进行<strong>打击</strong>。此次攻击变为@Rule[action.deadly]，且造成的任何伤害均为<strong>光耀</strong>。</p>",
+          "description": "<p>你使用基于@Rule[ability.strength]的武器发动@Rule[action.strike]。此次攻击获得@Rule[action.deadly]特性，造成的全部伤害均为<strong>光耀</strong>伤害。</p>",
           "condition": "你正用一件基于力量的武器攻击一名敌人。"
         }
       }
@@ -1706,7 +1712,7 @@
       "actions": {
         "challenge": {
           "name": "挑战 Challenge",
-          "description": "<p>你挑出一名值得一战的对手，以纯粹的存在感将其束缚于一场决斗之中。该目标成为你的<strong>被挑战</strong>敌手，直到<strong>战斗</strong>结束、其被击败，或你<strong>挑战</strong>了另一名敌人为止。你同时只能有一名<strong>被挑战</strong>敌手。</p><p>当你的<strong>被挑战</strong>敌手是唯一与你交战的敌人时，你对这场决斗的沉浸会不断加深：在你每个回合结束时，你对该敌手的近战<strong>打击</strong>获得可叠加的 <strong>+1 额外伤害</strong>，上限等同于你的@Rule[ability.presence]。若决斗被打断，此加值归零；打断的情形包括另一名敌人与你交战、你的敌手脱离你的@Rule[movement.engagement]范围，或你<strong>打击</strong>了任何其他生物。</p>",
+          "description": "<p>你选中一名值得一战的对手，单凭气势便将其拉入决斗。该目标成为你<strong>被挑战</strong>的对手，直到<strong>战斗</strong>结束、对手战败，或你向另一名敌人发起<strong>挑战</strong>。同一时间，只有一名对手能处于<strong>被挑战</strong>状态。</p><p>当<strong>被挑战</strong>的对手是唯一与你交战的敌人时，你愈发专注于决斗。你的每个回合结束时，你对该对手的近战@Rule[action.strike]{打击}获得可叠加的<strong>+1 额外伤害</strong>，上限等于你的@Rule[ability.presence]值。若有其他敌人与你交战、对手脱离你的@Rule[movement.engagement]，或你@Rule[action.strike]了任何其他生物，决斗便会中断，此加值随即归零。</p>",
           "effects": [
             {
               "name": "支配 Dominance"
@@ -1725,7 +1731,7 @@
       "actions": {
         "estocade": {
           "name": "决胜刺 Estocade",
-          "description": "<p>你对已被你逼入劣势的敌人递出一记精准而决定性的突刺。你以主手武器发动一次@Rule[action.empowered]且@Rule[action.keen]的<strong>打击</strong>。</p><p>你只能对处于@Condition[exposed]、@Condition[prone]、@Condition[slowed]、@Condition[staggered]、@Condition[paralyzed]状态，或主手武器已被缴械的目标使用此攻击。</p>"
+          "description": "<p>你趁敌人处于劣势，精准果决地刺出一击。用主手武器进行一次@Rule[action.strike]，该次攻击具有@Rule[action.massive]和@Rule[action.keen]特性。</p><p>你只能对处于@Condition[exposed]、@Condition[prone]、@Condition[slowed]、@Condition[staggered]或@Condition[paralyzed]状态，或主手武器已被缴械的目标使用此攻击。</p>"
         }
       }
     },
@@ -1735,7 +1741,7 @@
     },
     "Gambit": {
       "name": "博弈 Gambit",
-      "description": "<p>你照胜率而战，每一次交手都是一场赌局。你读出对手的意图，下危险的注诱其过度投入，再把一切押在足以扭转局面的收益上。你信赖自己的直觉、机敏与几分奥术花招来把胜率扳向自己这边，获得以下增益：</p><ul><li><p><em>破绽。</em>你能在一击掷出之前就看穿它。你的@Rule[defense.dodge]防御以@Rule[ability.intellect]而非@Rule[ability.dexterity]计算，前提是你的@Rule[ability.intellect]更高。</p></li><li><p><em>灌铅骰。</em>命运偏向那些推它一把的人。每轮一次，当你在任何骰子上首次掷出 1 时，该骰重掷，并采用新的结果。</p></li><li><p><em>加注。</em>当你发动@Action[default strike]时，你可以选择向自己押上额外的@Rule[dice.bane]{祸骰}。若该<strong>打击</strong>命中敌人，你获得等同于所押@Rule[dice.bane]{祸骰}数量的<strong>博弈</strong>筹码。这些筹码会持续累积，直到<strong>战斗</strong>结束或被花掉为止。</p></li></ul>",
+      "description": "<p>你战斗时总在盘算胜算，每次交手都是一场赌局。你看穿对手的意图，冒险下注，诱使对方出手过猛，再押上一切，力求一举翻盘。你凭借直觉、机智和几分奥术花招，让胜算向自己倾斜，获得以下增益：</p><ul><li><p><em>破绽。</em>对手尚未出招，你便已看穿。计算你的@Rule[defense.dodge]防御时，若你的@Rule[ability.intellect]高于@Rule[ability.dexterity]，则改用@Rule[ability.intellect]。</p></li><li><p><em>灌铅骰。</em>命运偏爱肯推它一把的人。每轮一次，任意一枚骰子首次掷出 1 时，重掷该骰并采用新结果。</p></li><li><p><em>加注。</em>当你发动@Action[default strike]时，可以给自己的掷骰加上额外的@Rule[dice.bane]{祸骰}作为赌注。若这次@Rule[action.strike]命中敌人，你便获得<strong>博弈</strong>筹码，数量等于你押下的@Rule[dice.bane]{祸骰}数。筹码可以累积，直到<strong>战斗</strong>结束或被你花掉。</p></li></ul>",
       "actions": {
         "gambitAllIn": {
           "name": "全押 All-In",
@@ -1792,7 +1798,7 @@
     },
     "Primalist": {
       "name": "原初术士 Primalist",
-      "description": "<p><strong>元素符文</strong>的效力在你体内流淌。通过采取某种元素<strong>架式</strong>，你将一道<strong>符文</strong>导入自己的武器<strong>打击</strong>之中。你可以进入你所知晓的某个<strong>元素符文</strong>的<strong>架式</strong>：</p><ul><li><p>@UUID[Compendium.crucible.talent.Item.runeEarth0000000]{符文：大地}</p></li><li><p>@UUID[Compendium.crucible.talent.Item.runeFlame0000000]{符文：火焰}</p></li><li><p>@UUID[Compendium.crucible.talent.Item.runeFrost0000000]{符文：霜冻}</p></li><li><p>@UUID[Compendium.crucible.talent.Item.runeStorm0000000]{符文：风暴}</p></li></ul><p>你每<strong>回合</strong>可进入或更换<strong>架式</strong>一次，所进入的架式会持续到你更换它或<strong>战斗</strong>结束为止。处于某个<strong>架式</strong>中时，凡是为使用该<strong>架式的符文</strong>的动作施加@Rule[dice.criticalSuccess]{暴击}效果的天赋或特性，同样适用于你的武器<strong>打击</strong>。</p>",
+      "description": "<p><strong>元素符文</strong>的力量在你体内流淌。你可以摆出元素<strong>架式</strong>，将一道<strong>符文</strong>的力量导入武器@Rule[action.strike]{打击}。下列<strong>元素符文</strong>中，只要你掌握了其中某一道，就可以进入它对应的<strong>架式</strong>：</p><ul><li><p>@UUID[Compendium.crucible.talent.Item.runeEarth0000000]{符文：大地}</p></li><li><p>@UUID[Compendium.crucible.talent.Item.runeFlame0000000]{符文：火焰}</p></li><li><p>@UUID[Compendium.crucible.talent.Item.runeFrost0000000]{符文：霜冻}</p></li><li><p>@UUID[Compendium.crucible.talent.Item.runeStorm0000000]{符文：风暴}</p></li></ul><p>你每<strong>回合</strong>可进入或切换<strong>架式</strong>一次。架式持续至你切换架式或<strong>战斗</strong>结束。处于某一<strong>架式</strong>时，若你的天赋或特性能为使用该<strong>架式符文</strong>的动作赋予@Rule[dice.criticalSuccess]{暴击}效果，该效果也适用于你的武器@Rule[action.strike]{打击}。</p>",
       "actions": {
         "stormStance": {
           "name": "风暴架式 Storm Stance",
@@ -1806,7 +1812,7 @@
         },
         "cinderStance": {
           "name": "余烬架式 Cinder Stance",
-          "description": "<p>你摆出<strong>余烬架式</strong>，导引<strong>火焰符文</strong>。处于此<strong>架式</strong>时，你的武器<strong>打击</strong>额外造成 2 点<strong>火焰</strong>伤害。</p>",
+          "description": "<p>你摆出<strong>余烬架式</strong>，导引<strong>火焰符文</strong>。处于此<strong>架式</strong>时，你的武器@Rule[action.strike]{打击}额外造成 2 点<strong>火焰</strong>伤害。</p>",
           "condition": "你知晓火焰符文。",
           "effects": [
             {
@@ -1981,7 +1987,7 @@
       "name": "裁缝修补 Tailor's Mending"
     },
     "Tormentor": {
-      "description": "<p>心灵既能振奋，也同样能够被摧垮。你以<strong>灵魂符文</strong>构成的法术变为折磨之术。它们对@Rule[resource.morale]造成@Rule[damageType.psychic]伤害，而非恢复士气，并由@Rule[defense.willpower]抵抗。</p>",
+      "description": "<p>人心既能振奋，也能被摧垮。如今，你用自己掌握的<strong>灵魂符文</strong>施加折磨。用它构成的法术对@Rule[resource.morale]造成@Rule[damageType.void]伤害，由@Rule[defense.willpower]抵抗。你仍可以用它构成恢复@Rule[resource.morale]的法术，但这样做会使你承受一枚@Rule[dice.bane]。</p>",
       "name": "折磨者 Tormentor"
     },
     "Tracery": {
@@ -2030,7 +2036,7 @@
       "name": "狂野打击 Wild Strike",
       "actions": {
         "wildStrike": {
-          "description": "<p>在你进行一次基础@Action[default strike]后，立刻使用你能够使用的另一种不同的<strong>天生</strong>武器，对同一目标进行一次降低消耗的后续<strong>打击</strong>。</p>",
+          "description": "<p>进行一次基础@Action[default strike]后，你立即改用另一种自己可用的<strong>天生</strong>武器，对同一目标进行一次消耗降低的后续@Rule[action.strike]。</p>",
           "name": "狂野打击 Wild Strike"
         }
       }
@@ -2082,7 +2088,7 @@
       }
     },
     "Blightcaller": {
-      "description": "<p>生命是不受约束的生长，而失控的生长终将腐败。你以<strong>生命符文</strong>编织的法术会变为枯萎法术。它们对@Rule[resource.health]造成@Rule[damageType.poison]伤害，而非恢复生命值，并由@Rule[defense.fortitude]抵抗。</p>",
+      "description": "<p>生命生长不息，任其蔓延，便会腐坏。你使<strong>生命符文</strong>的力量转而滋生枯萎。用它构筑的法术会造成@Rule[damageType.poison]伤害，削减@Rule[resource.health]，由@Rule[defense.fortitude]抵抗。你仍可用它构筑恢复@Rule[resource.health]的法术，但这样做时须承受一个@Rule[dice.bane]。</p>",
       "name": "枯萎使者 Blightcaller"
     },
     "Breakfall": {
@@ -2098,7 +2104,7 @@
       "name": "战友情谊 Camaraderie",
       "actions": {
         "camaraderie": {
-          "description": "<p>在一次@Action[default rest]之后，你找出自己与每位同伴的共同之处。进行一次@Rule[skill.society]检定，对抗你队伍中每位成员的@Rule[defense.madness]。成功时，他们消除等同于你@Rule[ability.wisdom]一半的<strong>疯狂</strong>；@Rule[dice.criticalSuccess]时，则消除等同于你完整@Rule[ability.wisdom]的疯狂。</p>",
+          "description": "<p>在一次@Action[default rest]之后，你找出自己与每位同伴的共同之处。进行一次@Rule[skill.society]检定，对抗每位同伴各自的@Rule[defense.madness]。若成功，该同伴消除的<strong>疯狂</strong>等于你@Rule[ability.wisdom]的一半。若为@Rule[dice.criticalSuccess]，则消除等于你完整@Rule[ability.wisdom]值的疯狂。</p>",
           "name": "战友情谊 Camaraderie"
         }
       }
@@ -2120,7 +2126,7 @@
       "name": "蓄能飞弹 Charged Bolt",
       "actions": {
         "chargedBolt": {
-          "description": "<p>你对单个目标进行一次具有@Rule[action.empowered]标签的<strong>护符</strong>攻击。</p>",
+          "description": "<p>你对单个目标进行一次具有@Rule[action.massive]特性的@Rule[action.talisman]攻击。</p>",
           "name": "蓄能飞弹 Charged Bolt"
         }
       }
@@ -2130,7 +2136,7 @@
       "name": "惩戒一击 Chastening Blow",
       "actions": {
         "chasteningBlow": {
-          "description": "<p>你有意进行一次非致命的武器<strong>打击</strong>，将伤害施加于目标的@Rule[resource.morale]，而非其@Rule[resource.health]。</p>",
+          "description": "<p>你有意用武器进行一次非致命的@Rule[action.strike]，其伤害作用于目标的@Rule[resource.morale]，而非@Rule[resource.health]。</p>",
           "name": "惩戒一击 Chastening Blow"
         }
       }
@@ -2276,7 +2282,7 @@
       "name": "强力打击 Heavy Strike",
       "actions": {
         "heavyStrike": {
-          "description": "<p>你用主手武器发动一次强力<strong>打击</strong>。这次攻击施展起来更慢，但经过@Rule[action.empowered]，会造成额外伤害。</p>",
+          "description": "<p>你将全身重量压在主手武器上，发动一次具有@Rule[action.massive]特性的@Rule[action.strike]。这一击耗时更久，威力也大得多。</p>",
           "name": "强力打击 Heavy Strike"
         }
       }
@@ -2310,7 +2316,7 @@
       "name": "突刺 Lunge",
       "actions": {
         "lunge": {
-          "description": "<p>你灵巧地向前探身，以突如其来的迅捷发动攻击，使用一把以@Rule[ability.dexterity]成长的武器，对单个目标进行一次<strong>打击</strong>，攻击距离增加<strong>+2 英尺</strong>。</p><p>此次攻击具有@Rule[action.difficult]特性，但你不会离开当前所在位置，此次攻击也不会引发@Action[default reactiveStrike]。</p>",
+          "description": "<p>你灵巧地向前探身，用一把随@Rule[ability.dexterity]成长的武器，出其不意地对单个目标进行一次@Rule[action.strike]，攻击距离增加<strong>+2 英尺</strong>。</p><p>此次攻击具有@Rule[action.difficult]特性。你仍留在原位，也不会因此引发@Action[default reactiveStrike]。</p>",
           "name": "突刺 Lunge"
         }
       }
@@ -2343,7 +2349,7 @@
       "name": "快速拔取 Quick Draw",
       "actions": {
         "quickDraw": {
-          "description": "<p>你可以在压力下射出一发弹矢，但精准度会有所下降。你进行一次具有@Rule[action.difficult]特性的<strong>打击</strong>，其@Rule[resource.action]消耗降低。</p>",
+          "description": "<p>你能在压力下射出一发弹矢，但准头会变差。你进行一次具有@Rule[action.difficult]特性的@Rule[action.strike]，其@Rule[resource.action]消耗降低。</p>",
           "name": "快速拔取 Quick Draw"
         }
       }
@@ -2385,7 +2391,7 @@
       "name": "重新聚焦 Refocus",
       "actions": {
         "refocus": {
-          "description": "<p>你使用已装备的<strong>护符</strong>，尝试恢复一些@Rule[resource.focus]。你进行一次@Rule[action.harmless]的<strong>打击</strong>，对抗你自己的@Rule[defense.madness]。</p><p>成功时，使用单手<strong>护符</strong>会恢复@Rule[resource.focus]{+1 点专注}，使用双手<strong>护符</strong>会恢复@Rule[resource.focus]{+2 点专注}。若@Rule[dice.criticalSuccess]，恢复的@Rule[resource.focus]额外增加 +1。</p>",
+          "description": "<p>你使用已装备的<strong>护符</strong>，尝试恢复一些@Rule[resource.focus]。你进行一次@Rule[action.harmless]的@Rule[action.strike]，对抗自身的@Rule[defense.madness]。</p><p>若成功，使用单手<strong>护符</strong>会恢复@Rule[resource.focus]{+1 点专注}，使用双手<strong>护符</strong>会恢复@Rule[resource.focus]{+2 点专注}。若达成@Rule[dice.criticalSuccess]，恢复的@Rule[resource.focus]额外增加 +1。</p>",
           "name": "重新聚焦 Refocus"
         }
       }
@@ -2418,7 +2424,7 @@
       "name": "盾牌猛击 Shield Bash",
       "actions": {
         "shieldBash": {
-          "description": "<p>使用主手武器进行一次基础@Action[default strike]后，你用盾牌进行一次<strong>打击</strong>，造成@Condition[staggered]状态，持续<strong>1 轮</strong>。</p>",
+          "description": "<p>用主手武器进行一次基础@Action[default strike]后，你用盾牌进行一次@Rule[action.strike]，使目标陷入@Condition[staggered]状态，持续<strong>1 轮</strong>。</p>",
           "name": "盾牌猛击 Shield Bash",
           "effects": [
             {
@@ -2450,6 +2456,174 @@
           ]
         }
       }
+    },
+    "Chokehold": {
+      "description": "<p>你一把扼住对手的喉咙。只要你对一个生物维持@Action[Compendium.crucible.talent.Item.grapple000000000 grapple]，它就同时处于@Condition[silenced]状态，无法执行带有@Rule[action.vocal]标签的动作，也无法施放包含超魔法<strong>屈折</strong>的<strong>法术</strong>。</p>",
+      "name": "锁喉 Chokehold"
+    },
+    "Composed Resistance": {
+      "description": "<p>你的镇定本身就是武器。敌人本想击溃你，见你仍旧从容不迫，反倒心生不安，犹疑起来。</p>",
+      "name": "从容抵抗 Composed Resistance",
+      "actions": {
+        "composedResistance": {
+          "condition": "你抵抗了一次针对你反射、强韧或意志防御的攻击。",
+          "description": "<p>当你抵抗了一次针对你@Rule[defense.reflex]、@Rule[defense.fortitude]或@Rule[defense.willpower]防御的攻击时，可以用一个@Rule[action.reaction]，以镇定的姿态动摇攻击者。进行一次@Rule[skill.diplomacy]技能攻击，对抗该生物的@Rule[defense.willpower]防御。若成功，它陷入@Condition[disoriented]状态，直到其下个回合结束。</p>",
+          "name": "从容抵抗 Composed Resistance",
+          "effects": [
+            {
+              "name": "迷失方向 Disoriented"
+            }
+          ]
+        }
+      }
+    },
+    "Crosscut": {
+      "description": "<p>你已掌握同时挥动两把武器的技巧，双刃循着同一道宽阔的弧线横扫而过，斩开沿途的一切。</p>",
+      "name": "交叉斩 Crosscut",
+      "actions": {
+        "crosscut": {
+          "description": "<p>你在一次攻击的工夫里交剪双刃，扫出一道宽阔的弧线。范围内的每个生物，无论敌友，都会受到你每把武器各一次@Rule[action.strike]。每次打击都具有@Rule[action.weakened]特性。</p>",
+          "name": "交叉斩 Crosscut"
+        }
+      }
+    },
+    "Darting Touch": {
+      "description": "<p>你出手快得让人看不清，每次短暂的接触都能传递奥术力量。你的<strong>触碰手势</strong>改为随@Rule[ability.dexterity]而非@Rule[ability.presence]成长，并造成<strong>6 点基础伤害</strong>，原为 4 点。</p>",
+      "name": "迅疾触碰 Darting Touch"
+    },
+    "Deadeye Shot": {
+      "description": "<p>你全神贯注地瞄准，等候最佳时机射出那一击。</p>",
+      "name": "神射一击 Deadeye Shot",
+      "actions": {
+        "deadeyeAim": {
+          "description": "<p>装备远程武器时，你可以瞄准任意距离内一名你能看见的敌人。你获得<strong>神射手瞄准</strong>，并须在自己下回合开始时维持瞄准。敌人获得<strong>神射手的目标</strong>，知晓自己正被你瞄准。两种效果都在你下回合结束或你打出<strong>神射一击</strong>时结束。若要射出这一击，必须在该回合移动之前出手。</p>",
+          "name": "神射手瞄准 Deadeye Aim",
+          "effects": [
+            {
+              "name": "神射手瞄准 Deadeye Aim"
+            },
+            {
+              "name": "神射手的目标 Deadeye Target"
+            }
+          ]
+        },
+        "deadeyeShot": {
+          "condition": "你在先前某轮瞄准了目标，本回合已维持瞄准，且尚未移动。",
+          "description": "<p>瞄准后的下个回合，你维持瞄准，并在移动前射出蓄势已久的一击。对你瞄准的敌人进行一次远程@Rule[action.strike]。这次打击具有@Rule[action.deadly]和@Rule[action.accurate]特性，射程与所用武器相同。</p>",
+          "name": "神射一击 Deadeye Shot"
+        }
+      }
+    },
+    "Defiant Flame": {
+      "description": "<p>你的火焰因你的不屈而燃烧。外界施加的压力越大，火焰便烧得越炽烈。你使用的<strong>火焰符文</strong>改为随@Rule[ability.presence]而非@Rule[ability.intellect]成长。</p>",
+      "name": "不屈之火 Defiant Flame"
+    },
+    "Duplicitous Resistance": {
+      "description": "<p>你让敌人以为已经找到了你的弱点。对方想击垮你却未能得手时，你故意露出它原本期待的破绽。对手中了计，此后每次出手都要疑心自己是不是又上了当。</p>",
+      "name": "诡诈抵抗 Duplicitous Resistance",
+      "actions": {
+        "duplicitousResistance": {
+          "condition": "你抵抗了一次针对你反射、强韧或意志防御的攻击。",
+          "description": "<p>当你抵抗了一次针对你@Rule[defense.reflex]、@Rule[defense.fortitude]或@Rule[defense.willpower]防御的攻击时，可以用一个@Rule[action.reaction]故意露出破绽，让攻击者心生疑虑。进行一次@Rule[skill.deception]技能攻击，对抗该生物的@Rule[defense.willpower]防御。若成功，它陷入@Condition[hexed]状态，直到其下个回合结束，其间所有检定都承受 +1 @Rule[dice.bane]。</p>",
+          "name": "诡诈抵抗 Duplicitous Resistance",
+          "effects": [
+            {
+              "name": "遭受诅咒 Hexed"
+            }
+          ]
+        }
+      }
+    },
+    "Healer's Vigil": {
+      "description": "<p>你熟悉医者守夜的节奏，知道何时该换药，何时该清理伤口，也知道何时能合眼歇一会儿。有你照料，同伴的伤势在夜里好得更快。</p>",
+      "name": "医者守夜 Healer's Vigil",
+      "actions": {
+        "healersVigil": {
+          "description": "<p>在一次@Action[default rest]期间，你利用自己睡眠的间隙照料同伴的伤势。对每位同伴分别进行一次@Rule[skill.medicine]检定，对抗其@Rule[defense.wounds]。若成功，该同伴恢复的<strong>创伤</strong>等于你的@Rule[ability.wisdom]的一半。若取得@Rule[dice.criticalSuccess]，恢复量则等于你的完整@Rule[ability.wisdom]值。</p>",
+          "name": "医者守夜 Healer's Vigil"
+        }
+      }
+    },
+    "Inevitable Opening": {
+      "description": "<p>你沉得住气，任敌人先出手，静候它终将露出的破绽。当你@Action[default delay]自己的回合后，若你本轮的打击或法术攻击命中或擦击了先于你行动的敌人，首次达成此条件的攻击会使该敌人陷入@Condition[exposed]，直到其下个回合结束。</p>",
+      "name": "静待破绽 Inevitable Opening"
+    },
+    "Inflection: Reach": {
+      "description": "<p>消耗<strong>1 点动作</strong>和<strong>1 点专注</strong>来强化一个<strong>法术</strong>，将其力量投向更远处。</p><p>若法术影响远处的目标或区域，或将你送往远处，则其射程加倍，武器提供的射程也包含在内。若法术产生一个以你自身为锚点的区域，该区域的延伸距离增加一半。</p>",
+      "name": "屈折：延伸 Inflection: Reach"
+    },
+    "Knockout Blow": {
+      "description": "<p>你知道如何趁对手毫无戒备时一击将其放倒。只要落点拿捏得准，就能让对方昏过去，留它一条性命。</p>",
+      "name": "击昏重击 Knockout Blow",
+      "actions": {
+        "knockoutBlow": {
+          "condition": "目标尚未察觉你的存在。",
+          "description": "<p>对一个尚未察觉你的生物（@Condition[unaware]）发动一次@Rule[action.harmless]@Rule[action.strike]，并获得最高加值@Rule[dice.boon]{+6 恩惠骰}。如果这次打击的伤害足以使该生物的@Rule[resource.health]降至最大值的一半或更低，则改为使它陷入@Condition[asleep]，持续<strong>10 分钟</strong>。否则，它不会受到任何伤害。</p>",
+          "name": "击昏重击 Knockout Blow",
+          "effects": [
+            {
+              "name": "被击昏 Knocked Out"
+            }
+          ]
+        }
+      }
+    },
+    "Living Shield": {
+      "description": "<p>落入你手中的生物既是俘虏，也是盾牌。攻击袭来时，你把被自己@Action[Compendium.crucible.talent.Item.grapple000000000 grapple]住的敌人拽到身前，替你挡下攻击。</p>",
+      "name": "活体盾牌 Living Shield",
+      "actions": {
+        "livingShield": {
+          "condition": "你正擒抱着一个生物。",
+          "description": "<p>当一次针对你<strong>物理防御</strong>的单目标攻击或法术命中或擦击你时，你可以用一个@Rule[action.reaction]将自己擒抱的生物拉到身前，使其成为这次攻击的目标。</p><p>原攻击结果作废。沿用原攻击的掷骰结果，对抗被擒抱生物的@Rule[defense.physical]{物理防御}，重新判定是否命中。以被擒抱生物为目标，按照新结果结算攻击效果。你无法对自己正擒抱的生物发起的攻击使用活体盾牌。</p>",
+          "name": "活体盾牌 Living Shield"
+        }
+      }
+    },
+    "Merciless Insight": {
+      "description": "<p>心神一乱，防守时的破绽便无所遁形。你攻击处于@Condition[disoriented]状态的生物时，攻击的@Rule[dice.criticalSuccess]阈值降低 1。</p>",
+      "name": "无情洞察 Merciless Insight"
+    },
+    "Panicked Opening": {
+      "description": "<p>惊慌的敌人难以招架，要害也就露了出来。当你以随@Rule[ability.dexterity]成长的武器攻击处于@Condition[broken]状态的生物时，你的近战@Rule[action.strike]{打击}具有@Rule[action.accurate]特性。</p>",
+      "name": "惊慌中的破绽 Panicked Opening"
+    },
+    "Pickpocket": {
+      "description": "<p>你手指灵巧，举止又若无其事，取走旁人身上的东西时，对方往往毫无知觉。</p>",
+      "name": "扒窃 Pickpocket",
+      "actions": {
+        "pickpocket": {
+          "description": "<p>在战斗之外，选定一个与你相邻、毫无戒心的生物，说出一件你认为它随身携带且未固定好的物品，重量不得超过 <strong>2 磅</strong>。可选物品包括它收在行囊里或放在工具带上的任何东西，也包括它的钱袋，但不包括它已装备的武器、护甲或饰品。</p><p>进行一次@Rule[skill.stealth]检定，对抗该生物的被动@Rule[skill.awareness]，以悄悄接近它。再进行一次@Rule[skill.stealth]检定，对抗其@Rule[defense.reflex]，以窃取物品。若你成功避开注意而接近它，下手时却未能得手，还须进行一次@Rule[skill.deception]检定，对抗其被动@Rule[skill.deception]，让它以为你只是不小心碰了它一下。这次尝试会产生下列结果之一：</p><dl><dt><p>完美得手</p></dt><dd><p>两次@Rule[skill.stealth]检定均成功。若该生物身上带着那件物品，你悄无声息地将其取走。</p></dd><dt><p>行窃败露</p></dt><dd><p>仅窃取成功。若该生物身上带着那件物品，你将其取走，但对方知道是你拿的。</p></dd><dt><p>蒙混过关</p></dt><dd><p>窃取失败，但@Rule[skill.deception]检定成功。你没有拿到物品，对方相信你只是无意间碰到了它。</p></dd><dt><p>遭到怀疑</p></dt><dd><p>窃取与@Rule[skill.deception]检定均失败。你没有拿到物品，对方知道你刚才想行窃。</p></dd><dt><p>当场被抓</p></dt><dd><p>两次@Rule[skill.stealth]检定均失败。你没有拿到物品，对方知道你刚才想行窃。</p></dd></dl>",
+          "name": "扒窃 Pickpocket"
+        }
+      }
+    },
+    "Quickened Life": {
+      "description": "<p>你一动念，生机便涌现。伤口才在你脑海中合拢，血肉便已愈合。你使用的<strong>生命符文</strong>改为随@Rule[ability.intellect]成长，取代原本的@Rule[ability.wisdom]。</p>",
+      "name": "生命迸发 Quickened Life"
+    },
+    "Scornful Resistance": {
+      "description": "<p>你的气势丝毫不减。敌人没能击垮你，你便当面投以轻蔑的一瞥，让它明白接下来就该轮到你还手了。攻击者也因此心生怯意。</p>",
+      "name": "轻蔑抵抗 Scornful Resistance",
+      "actions": {
+        "scornfulResistance": {
+          "condition": "你抵抗了一次针对你反射、强韧或意志防御的攻击。",
+          "description": "<p>当你成功抵抗一次针对你的@Rule[defense.reflex]、@Rule[defense.fortitude]或@Rule[defense.willpower]防御的攻击时，可以用一个@Rule[action.reaction]向攻击者表示轻蔑。对发起攻击的生物发动一次@Rule[skill.intimidation]技能攻击，对抗其@Rule[defense.willpower]防御。若成功，该生物陷入@Condition[frightened]，直到其下个回合结束。</p>",
+          "name": "轻蔑抵抗 Scornful Resistance",
+          "effects": [
+            {
+              "name": "恐慌 Frightened"
+            }
+          ]
+        }
+      }
+    },
+    "Searing Illumination": {
+      "description": "<p>你能凭意志驾驭光芒，逼人的强光直照敌身，直到将其灼伤。你使用的<strong>照明符文</strong>改为随@Rule[ability.wisdom]成长，取代原本的@Rule[ability.presence]。</p>",
+      "name": "灼人辉光 Searing Illumination"
+    },
+    "Unarmored Discipline": {
+      "description": "<p>没有护甲的束缚，你凭自己的身手与心神避开伤害。处于<strong>无甲</strong>状态时，你的@Rule[defense.reflex]和@Rule[defense.willpower]防御获得 +2 加值。</p>",
+      "name": "无甲修行 Unarmored Discipline"
     }
   }
 }

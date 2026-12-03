@@ -18,7 +18,8 @@
     "Breath": "呼吸",
     "Senses": "感官",
     "Form": "形态",
-    "General": "常规"
+    "General": "常规",
+    "Miscellaneous": "杂项"
   },
   "entries": {
     "Acid Absorption": {
@@ -73,7 +74,7 @@
       "actions": {
         "aqueousTransmission": {
           "name": "水相传导 Aqueous Transmission",
-          "description": "<p>当该@ref[actor.name]{生物}位于水中时，它可以瞬间将自己传送到同一片水体内120英尺内的任何未被占据的空间。它无需能够看见目的地即可进行这次<strong>移动</strong>。</p>"
+          "description": "<p>@ref[actor.name]{该生物}在水中时，可以瞬间传送到同一片水体中 120 英尺内任何未被占据的位置。它无需看见目的地即可进行这次@Rule[action.movement]。</p>"
         }
       }
     },
@@ -95,7 +96,7 @@
       "actions": {
         "explosiveEmergence": {
           "name": "爆炸现身 Explosive Emergence",
-          "description": "<p>@ref[actor.name]{生物}以惊人而突然的力量从地下位置现身。该动作只能在该生物离开@Condition[burrowing]状态后立即发动。</p><p>@ref[actor.name]{生物}破土而出，对其武器射程内的所有敌人进行一次@Rule[action.empowered]的<strong>打击</strong>。</p>",
+          "description": "<p>@ref[actor.name]{该生物}猛然从地下破土而出。只有在生物刚刚离开@Condition[burrowing]状态时，才能发动此动作。</p><p>@ref[actor.name]{该生物}破土而出，以一次@Rule[action.massive]攻击对其武器攻击范围内的所有敌人进行@Rule[action.strike]。</p>",
           "condition": "在掘穴时。"
         },
         "submergingWithdrawal": {
@@ -110,7 +111,7 @@
       "actions": {
         "droppingStrike": {
           "name": "坠落打击 Dropping Strike",
-          "description": "<p>该@ref[actor.name]{生物}可以从上方坠下，对下方的一个生物进行<strong>打击</strong>。目标生物承受一次@Rule[action.empowered]攻击；若攻击成功，除造成伤害外，还会使其@Condition[prone]。</p><p>该@ref[actor.name]{生物}只有在此次攻击未命中目标时，才会因这次攻击承受坠落伤害。</p>",
+          "description": "<p>该@ref[actor.name]{生物}可以从上方坠下，对下方的一个生物进行@Rule[action.strike]。目标承受一次@Rule[action.empowered]攻击。如果攻击成功，目标除受到伤害外，还会被击倒并陷入@Condition[prone]。</p><p>只有此次攻击未命中目标时，该@ref[actor.name]{生物}才会受到坠落伤害。</p>",
           "effects": [
             {}
           ]
@@ -227,7 +228,7 @@
       "actions": {
         "invisibility": {
           "name": "天生隐形 Natural Invisibility",
-          "description": "<p>你变为@Condition[invisible]，且无法通过基于视觉的察觉被发现。你不能成为任何行动的直接目标。该效果持续10分钟，或直到你采取任何非<strong>移动</strong>行动为止。</p>",
+          "description": "<p>你变为@Condition[invisible]，无法通过视觉察觉，也不能成为任何动作的直接目标。该效果持续 10 分钟，若你在此期间采取任何非@Rule[action.movement]动作，效果便会结束。</p>",
           "effects": [
             {}
           ]
@@ -240,7 +241,7 @@
       "actions": {
         "necroticBite": {
           "name": "死灵之咬 Necrotic Bite",
-          "description": "<p>该@ref[actor.name]{生物}以一次疫病之咬发动攻击，该攻击为@Rule[action.empowered]，并造成<strong>腐化</strong>伤害。</p><p>在@Rule[dice.criticalSuccess]时，该攻击会造成@Condition[decaying]状态，持续<strong>3 回合</strong>。</p>",
+          "description": "<p>该@ref[actor.name]{生物}以带有瘟疫的撕咬发动一次@Rule[action.massive]攻击，造成@Rule[damageType.corruption]伤害。</p><p>若达成@Rule[dice.criticalSuccess]，此次攻击会造成@Condition[decaying]状态，持续<strong>3 回合</strong>。</p>",
           "effects": [
             {}
           ]
@@ -279,7 +280,7 @@
       "actions": {
         "oozeCorrodeWeapon": {
           "name": "腐蚀武器 Corrode Weapon",
-          "description": "<p>当被金属制成的近战武器击中时，软泥怪会尝试吞噬该武器本身，并可能将其破坏。</p><p>此次攻击为@Rule[action.harmless]，但若成功，用于此次攻击的武器的<strong>品质</strong>会降低一阶。若为@Rule[dice.criticalSuccess]，或该武器已是<strong>粗糙</strong>，则该武器会彻底<strong>破碎</strong>。<strong>附魔</strong>武器可免受此效果影响。</p>",
+          "description": "<p>当软泥怪被金属近战武器击中时，它会试图吞噬武器，可能使其破碎。</p><p>此次攻击为@Rule[action.harmless]。若攻击成功，击中软泥怪的武器会<strong>破碎</strong>。<strong>附魔</strong>武器可免受此效果影响。</p>",
           "condition": "被金属制武器近战击中。"
         }
       }
@@ -314,7 +315,7 @@
       "actions": {
         "pouncingStrike": {
           "name": "猛扑打击 Pouncing Strike",
-          "description": "<p>此次攻击可在一次使该@ref[actor.name]{生物}至少向其目标接近10英尺的<strong>移动</strong>后使用。若该生物原本位于目标上方，则此次攻击在该次移动中每下降10英尺高度，便获得@Rule[dice.boon]{+1 恩惠骰}。</p><p>如果此次攻击造成@Rule[dice.criticalSuccess]{暴击}，则攻击的目标会立即陷入@Condition[prone]。</p>",
+          "description": "<p>如果一次@Action[default move]使该@ref[actor.name]{生物}与目标的距离缩短了至少 10 英尺，它便可以在移动后发动此次攻击。若该生物原本位于目标上方，则此次移动中每下降 10 英尺，攻击便获得@Rule[dice.boon]{+1 恩惠骰}。</p><p>如果此次攻击造成@Rule[dice.criticalSuccess]{暴击}，目标立即被击倒并陷入@Condition[prone]。</p>",
           "effects": [
             {
               "name": "猛扑打击 Pouncing Strike"
@@ -357,7 +358,7 @@
       "actions": {
         "repugnantPustules": {
           "name": "令人作呕的脓疱 Repugnant Pustules",
-          "description": "<p>当@ref[actor.name]{生物}被一次<strong>打击</strong>命中时，它可以部分爆裂，释放出一阵令人作呕的液体喷雾，造成<strong>腐化</strong>伤害。该动作随@Rule[ability.toughness]而成长，并以3英尺内任意生物的@Rule[defense.reflex]防御为目标。</p><p>在@Rule[dice.criticalSuccess]时，受影响的目标会暂时处于@Condition[diseased]状态，持续<strong>3轮</strong>。</p>",
+          "description": "<p>当@ref[actor.name]{该生物}被一次@Rule[action.strike]命中时，它可以使身上的部分脓疱爆裂，喷出令人作呕的液体，造成@Rule[action.slight]的@Rule[damageType.corruption]伤害。该动作随@Rule[ability.toughness]成长，以 3 英尺内任意生物的@Rule[defense.reflex]防御为目标。</p><p>若达成@Rule[dice.criticalSuccess]，受影响的目标会陷入@Condition[diseased]，持续<strong>3 轮</strong>。</p>",
           "effects": [
             {
               "name": "令人作呕的脓疱 Repugnant Pustules"
@@ -368,7 +369,13 @@
     },
     "Restless Dead": {
       "name": "躁动亡者 Restless Dead",
-      "description": "<p>@ref[actor.name]{该生物}的生命由死灵魔法或异界力量维系。当其本应被视为@Condition[dead]时，改为视为@Condition[incapacitated]。</p><p>在战斗结束后，@ref[actor.name]{该生物}可以开始执行恢复动作，并在恢复完成后重新获得意识。以这种方式进行的恢复可通过以下任一方式被阻止：</p><ul><li><p>该生物因一种它<strong>易伤</strong>的伤害类型而失能。</p></li><li><p>使其作为不死生物复起的魔法力量被干扰、反制，或以其他方式驱散。</p></li><li><p>该生物的身体被摧毁到无法再维持其物理形态的程度。</p></li></ul>"
+      "description": "<p>@ref[actor.name]{该生物}的存在由死灵魔法或异界力量维系。只要它尚未被彻底摧毁，游戏主持人便可以让处于@Condition[dead]状态的@ref[actor.name]{生物}再度起身，即使击败它的那场战斗还在进行也可以。复起时，它的@Rule[resource.health]和@Rule[resource.morale]各恢复至其最大值的一半，但@Rule[resource.action]、@Rule[resource.focus]和@Rule[resource.heroism]均为零，因此要到它的下个回合才能行动。</p><p>若符合以下任一情况，@ref[actor.name]{该生物}便无法再度起身：</p><ul><li><p>击败它的伤害属于它<strong>易伤</strong>的类型。</p></li><li><p>使其作为不死生物复起的魔法力量被干扰、反制或以其他方式驱散。</p></li><li><p>它的身体被摧毁到无法再维持形体的地步。</p></li></ul>",
+      "actions": {
+        "riseAgain": {
+          "description": "<p>维系你的力量将你的身体重新聚合。你死而复起，@Rule[resource.health]和@Rule[resource.morale]各恢复至其最大值的一半。复起时，你的@Rule[resource.action]、@Rule[resource.focus]和@Rule[resource.heroism]均为零。</p>",
+          "name": "再度起身 Rise Again"
+        }
+      }
     },
     "Restraining Chomp": {
       "name": "束缚啃咬 Restraining Chomp",
@@ -391,7 +398,7 @@
       "actions": {
         "sacrificeSelf": {
           "name": "牺牲自我 Sacrifice Self",
-          "description": "<p>该@ref[actor.name]{生物}作出反应，进行一次不超过其@Rule[movement.stride]的<strong>移动</strong>，使自己介入附近一名盟友与其能够察觉的某个伤害来源之间。</p><p>该@ref[actor.name]{生物}变为@Condition[dead]，并在牺牲中被摧毁，但触发该反应的动作不会对其原本的目标造成任何效果。</p>",
+          "description": "<p>@ref[actor.name]{该生物}作出反应，进行一次距离不超过其@Rule[movement.stride]的@Rule[action.movement]，挡在附近一名盟友与它能够察觉的伤害来源之间。</p><p>@ref[actor.name]{该生物}因这次牺牲而被摧毁，变为@Condition[dead]。触发该反应的动作不会对原目标产生任何效果。</p>",
           "condition": "附近的一名盟友成为敌对动作的目标。",
           "effects": [
             {}
@@ -405,7 +412,7 @@
       "actions": {
         "selfRepair": {
           "name": "自我修复 Self-Repair",
-          "description": "<p>该构装体恢复等同于其@Rule[ability.toughness]值的@Rule[resource.health]，并立即结束一个当前正影响其自身、由其选择的状态。</p>"
+          "description": "<p>该构装体进行一次@Rule[skill.athletics]{运动检定}，对抗自身的@Rule[defense.wounds]。若成功，它恢复的@Rule[resource.health]等于其@Rule[ability.toughness]值加上检定溢出值。它还会结束当前影响自身的持续伤害效果中伤害最高的一项。</p>"
         }
       }
     },
@@ -425,7 +432,7 @@
       "actions": {
         "shadowGait": {
           "name": "暗影步法 Shadow Gait",
-          "description": "<p>当处于微光或黑暗中时，@ref[actor.name]可以融入阴影，从视野中消失。它可以<strong>移动</strong>，并在另一个同样处于微光或黑暗的区域内重新出现。这是一种<strong>位移</strong>移动，不会引发脱离接战。</p>"
+          "description": "<p>当处于微光或黑暗中时，@ref[actor.name]可以融入阴影，从视野中消失。它可以@Rule[action.movement]{移动}，并在另一个同样处于微光或黑暗的区域内重新出现。这是一种<strong>位移</strong>移动，不会引发脱离接战。</p>"
         }
       }
     },
@@ -465,7 +472,7 @@
         },
         "regurgitate": {
           "name": "反吐 Regurgitate",
-          "description": "<p>你吐出所有已吞下的生物，将它们送回你周围的空间，并结束你的食道所施加的@Condition[blinded]与@Condition[restrained]状态。</p>"
+          "description": "<p>你吐出一个已吞下的生物，使其回到你周围的空间，并结束你的食道对其施加的@Condition[blinded]和@Condition[restrained]状态。</p>"
         }
       }
     },
@@ -475,7 +482,7 @@
       "actions": {
         "swoopingStrike": {
           "name": "俯冲打击 Swooping Strike",
-          "description": "<p>此次攻击可在一次朝向目标下降了至少 10 英尺的<strong>移动</strong>后使用。该攻击在此次移动中每下降 10 英尺高度，便获得@Rule[dice.boon]{+1 恩惠骰}。</p><p>如果此次攻击为@Rule[dice.criticalSuccess]{暴击}，则该攻击的目标立即被击倒至@Condition[prone]。</p>",
+          "description": "<p>若一次@Action[default move]使你朝目标下降了至少 10 英尺，你便可以在移动后发动此次攻击。这次移动中每下降 10 英尺，攻击便获得@Rule[dice.boon]{+1 恩惠骰}。</p><p>如果此次攻击造成@Rule[dice.criticalSuccess]{暴击}，目标立即被击倒并陷入@Condition[prone]。</p>",
           "effects": [
             {
               "name": "俯冲打击 Swooping Strike"
@@ -531,7 +538,7 @@
       "actions": {
         "tuskCharge": {
           "name": "獠牙冲锋 Tusk Charge",
-          "description": "<p>沿直线冲锋，距离最长可达你的@Rule[movement.stride]，并对你遭遇的第一个生物进行一次<strong>打击</strong>。若成功，目标被击倒为@Condition[prone]。</p>",
+          "description": "<p>沿直线冲锋，最远可达你的@Rule[movement.stride]，并对你遇到的第一个生物进行一次@Rule[action.strike]。若成功，目标被击倒并陷入@Condition[prone]。</p>",
           "effects": [
             {
               "name": "獠牙冲锋 Tusk Charge"
@@ -579,16 +586,16 @@
     },
     "Bloodless": {
       "name": "无血 Bloodless",
-      "description": "<p>@ref[actor.name]{该生物}没有血液、要害器官或可供利用的弱点。它免疫@Condition[bleeding]状态，且针对它的<strong>打击</strong>其@Rule[dice.criticalSuccessThreshold]提高 2。</p>"
+      "description": "<p>@ref[actor.name]{该生物}没有血液、要害器官或可供利用的弱点。它免疫@Condition[bleeding]状态。对它进行@Rule[action.strike]{打击}时，@Rule[dice.criticalSuccessThreshold]提高 2。</p>"
     },
     "Burnout": {
       "name": "熔毁 Burnout",
       "description": "<p>蒸汽驱动的构装体体内储有大量危险的过热蒸汽，若未能安全排出，可造成严重伤害。</p>",
       "actions": {
-        "steamVent": {
-          "name": "熔毁 Burnout",
-          "description": "<p>@ref[actor.name]{该构装体}炸裂开来，喷涌出一阵烈焰与浓烟，攻击半径内每个目标的@Rule[defense.reflex]并造成<strong>火焰</strong>伤害。因此攻击受到伤害者将@Condition[blinded]持续 3 回合。</p>",
-          "condition": "@ref[actor.name]{该构装体}处于负伤状态"
+        "burnout": {
+          "condition": "@ref[actor.name]{该构装体}处于负伤状态",
+          "description": "<p>@ref[actor.name]{该构装体}炸裂，喷出烈焰与浓烟，攻击范围内每个目标的@Rule[defense.reflex]并造成<strong>火焰</strong>伤害。受到此次攻击伤害的目标陷入@Condition[blinded]，持续 3 轮。</p>",
+          "name": "熔毁 Burnout"
         }
       }
     },
@@ -695,8 +702,22 @@
       "actions": {
         "terrifyingPresence": {
           "name": "骇人威压 Terrifying Presence",
-          "description": "<p>当敌人移动至@ref[actor.name]{该生物}20 英尺范围内时，它便暴露于这股骇人威压之下，遭受一次针对其@Rule[defense.willpower]的攻击，成功时使其陷入@Condition[frightened]状态。</p>",
-          "condition": "敌人移动至 20 英尺范围内。"
+          "description": "<p>@ref[actor.name]{该生物}显露出骇人威势，使周围的生物心生恐惧。在接下来的<strong>6 轮</strong>内，@ref[actor.name]{该生物}<strong>20 英尺</strong>范围内的敌人以及随后进入此区域的敌人，都会遭受一次针对其@Rule[defense.willpower]的攻击。若@Rule[dice.success]，此次攻击会对敌人的@Rule[resource.morale]造成@Rule[damageType.psychic]伤害，并使其陷入@Condition[frightened]，直到其下个回合开始。</p>",
+          "condition": "该生物的骇人威压尚未生效。",
+          "regionBehavior": {
+            "name": "骇人威压 Terrifying Presence",
+            "actions": {
+              "terrifyingPresenceRegion": {
+                "description": "<p>每当敌人进入距该@ref[actor.name]{生物}<strong>20 英尺</strong>以内的区域时，其 @Rule[defense.willpower] 就会受到攻击。若攻击取得 @Rule[dice.success]，则对其 @Rule[resource.morale] 造成 @Rule[damageType.psychic] 伤害，并使其陷入 @Condition[frightened]，直到其下个回合开始。</p>",
+                "name": "骇人威压 Terrifying Presence"
+              }
+            }
+          },
+          "effects": [
+            {
+              "name": "骇人威压 Terrifying Presence"
+            }
+          ]
         }
       }
     },
@@ -736,6 +757,78 @@
               "name": "撕抓 Rake"
             }
           ]
+        }
+      }
+    },
+    "Colossal Form": {
+      "description": "<p>@ref[actor.name]{该生物}体型极其庞大，弱点彼此相距甚远且保护严密，身躯远比大多数生物坚固。对它进行@Rule[action.strike]{打击}时，@Rule[dice.criticalSuccessThreshold]提高 2。只有极其强大的力量才能迫使它移动。</p>"
+    },
+    "Enticing Lure": {
+      "description": "<p>@ref[actor.name]{该生物}能用魔法蛊惑其他生灵，设法引诱对方靠近。它可能唱出塞壬般的歌声，以心灵感应侵入对方的意识，或做出神秘的动作。</p>",
+      "name": "诱人蛊惑 Enticing Lure",
+      "actions": {
+        "enticingLure": {
+          "description": "<p>@ref[actor.name]{该生物}试图以魔法吸引一个能感知到的目标，进行一次@Rule[skill.performance]检定，对抗目标的@Rule[defense.willpower]防御。若@Rule[dice.success]，目标必须在其下个回合开始时立即花费 2 点@Rule[resource.action]向@ref[actor.name]{该生物}移动。若达成@Rule[dice.criticalSuccess]，目标必须改为花费 4 点@Rule[resource.action]。</p>",
+          "name": "诱人蛊惑 Enticing Lure",
+          "effects": [
+            {
+              "name": "强制移动 Compelled Movement"
+            }
+          ]
+        }
+      }
+    },
+    "False Form": {
+      "description": "<p>@ref[actor.name]{该生物}可以改变形态，化作其他种类的生灵。它能变成哪些生灵因个体而异，但所变形态的体型必须与它自身相同。</p>",
+      "name": "伪装形态 False Form",
+      "actions": {
+        "revealForm": {
+          "description": "<p>@ref[actor.name]{该生物}卸下伪装，变回原形。</p>",
+          "name": "显露真形 Reveal Form"
+        }
+      }
+    },
+    "Living Weapon": {
+      "description": "<p>@ref[actor.name]{该生物}的身体就是武器。它无法使用@Action[default throwWeapon]动作。若它只装备武器且未装备护甲，便将自己的@Rule[ability.toughness]值加到@Rule[defense.parry]防御上。</p>",
+      "name": "活体兵器 Living Weapon"
+    },
+    "Petrifying Cloud": {
+      "description": "<p>@ref[actor.name]{该生物}能够从口中喷出一团石化气体。</p>",
+      "name": "石化云雾 Petrifying Cloud",
+      "actions": {
+        "petrifyingCloud": {
+          "description": "<p>@ref[actor.name]{该生物}张开大口，喷出一团浓密的石化气体，形成 6 英尺的<strong>爆破</strong>区域。云雾在该区域内持续<strong>6 轮</strong>。</p><p>当生物首次进入云雾，或在云雾中开始其回合时，云雾会攻击其@Rule[defense.fortitude]。若@Rule[dice.failure]，无事发生。若@Rule[dice.success]，该生物的石化程度加深一个阶段：</p><p><strong>阶段 1</strong>：该生物陷入@Condition[slowed]，持续<strong>6 轮</strong>。</p><p><strong>阶段 2</strong>：该生物陷入@Condition[slowed]和@Condition[staggered]，持续<strong>6 轮</strong>。</p><p><strong>阶段 3</strong>：该生物陷入@Condition[slowed]和@Condition[stunned]，持续<strong>6 轮</strong>。</p><p><strong>阶段 4</strong>：该生物完全石化，<strong>无限期</strong>陷入@Condition[paralyzed]。</p><p>若上述任一阶段在进入下一阶段前结束，受影响的生物便完全解除石化。</p>",
+          "name": "石化云雾 Petrifying Cloud",
+          "regionBehavior": {
+            "name": "石化云雾 Petrifying Cloud",
+            "actions": {
+              "petrifyingCloudRegion": {
+                "description": "<p>生物首次进入云雾或在其中开始自己的回合时，其 @Rule[defense.fortitude] 受到攻击。若为 @Rule[dice.failure]，什么也不会发生。若为 @Rule[dice.success]，其石化阶段上升：</p><p><strong>第 1 阶段</strong>：该生物陷入 @Condition[slowed]，持续<strong>6 轮</strong>。</p><p><strong>第 2 阶段</strong>：该生物陷入 @Condition[slowed] 和 @Condition[staggered]，持续<strong>6 轮</strong>。</p><p><strong>第 3 阶段</strong>：该生物陷入 @Condition[slowed] 和 @Condition[stunned]，持续<strong>6 轮</strong>。</p><p><strong>第 4 阶段</strong>：该生物被石化，<strong>无限期</strong>陷入 @Condition[paralyzed]。</p><p>在上述任一阶段，若效果在进入下一阶段前到期，受影响的生物便会完全解除石化。</p>",
+                "name": "石化云雾 Petrifying Cloud"
+              }
+            }
+          }
+        }
+      }
+    },
+    "Debilitating Tendrils": {
+      "actions": {
+        "debilitatingTendrils": {
+          "description": "<p>此次打击以@Rule[defense.fortitude]为目标，使生物接触到可能令其丧失行动能力的神经毒素。这次@Rule[action.slight]攻击会对目标的@Rule[resource.morale]造成@Rule[damageType.poison]伤害，并使其陷入@Condition[poisoned]，持续 3 回合。</p><p>若达成@Rule[dice.criticalSuccess]，目标还会陷入@Condition[paralyzed]，持续 2 回合。</p>"
+        }
+      }
+    },
+    "Digestive Sacs": {
+      "actions": {
+        "regurgitate": {
+          "description": "<p>你从消化囊中吐出至多三个生物，让它们回到你周围的空间，并结束消化囊对它们施加的@Condition[restrained]和@Condition[corroding]状态。</p>"
+        }
+      }
+    },
+    "Earthmeld": {
+      "actions": {
+        "earthmeld": {
+          "description": "<p>@ref[actor.name]{该生物}接触坚固岩石时，可以瞬间传送到<strong>30 英尺</strong>内任何与同一岩体接触、未被占据的位置。它无需看见目的地即可进行这次@Rule[action.movement]。</p>"
         }
       }
     }

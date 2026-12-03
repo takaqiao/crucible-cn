@@ -1,9 +1,9 @@
 {
   "packageId": "crucible",
-  "packageVersion": "0.11.1",
+  "packageVersion": "0.12.0",
   "packageType": "system",
   "mappingTarget": "crucible",
-  "extractedAt": "2026-10-11T10:28:32.006Z",
+  "extractedAt": "2026-12-03T13:54:30.433Z",
   "extractedBy": "Ember-Crucible Translation Project / 3-常用脚本/extract/extract_en.mjs",
   "declaredPacks": 17,
   "extractedPacks": 16,
@@ -12,33 +12,33 @@
       "pack": "crafting",
       "type": "Item",
       "reason": "missing pack directory",
-      "detail": "output\\ember-crucible-update-20261011\\sources\\crucible\\packs\\crafting"
+      "detail": "main\\packs\\crafting"
     }
   ],
   "packs": [
     {
       "pack": "adversary-equipment",
       "documentType": "Item",
-      "documents": 54,
+      "documents": 58,
       "mergedDuplicates": 0,
-      "entries": 54,
+      "entries": 58,
       "folders": 6
     },
     {
       "pack": "adversary-talents",
       "documentType": "Item",
-      "documents": 79,
+      "documents": 105,
       "mergedDuplicates": 0,
-      "entries": 79,
-      "folders": 18
+      "entries": 105,
+      "folders": 20
     },
     {
       "pack": "affixes",
       "documentType": "ActiveEffect",
-      "documents": 136,
+      "documents": 153,
       "mergedDuplicates": 0,
-      "entries": 136,
-      "folders": 18
+      "entries": 153,
+      "folders": 19
     },
     {
       "pack": "ancestry",
@@ -51,10 +51,10 @@
     {
       "pack": "archetype",
       "documentType": "Item",
-      "documents": 48,
+      "documents": 61,
       "mergedDuplicates": 0,
-      "entries": 48,
-      "folders": 5
+      "entries": 61,
+      "folders": 8
     },
     {
       "pack": "background",
@@ -67,9 +67,9 @@
     {
       "pack": "equipment",
       "documentType": "Item",
-      "documents": 180,
+      "documents": 188,
       "mergedDuplicates": 0,
-      "entries": 180,
+      "entries": 188,
       "folders": 32
     },
     {
@@ -123,26 +123,26 @@
     {
       "pack": "summons",
       "documentType": "Actor",
-      "documents": 10,
+      "documents": 16,
       "mergedDuplicates": 0,
-      "entries": 10,
-      "folders": 3
+      "entries": 16,
+      "folders": 4
     },
     {
       "pack": "talent",
       "documentType": "Item",
-      "documents": 291,
+      "documents": 315,
       "mergedDuplicates": 0,
-      "entries": 291,
+      "entries": 315,
       "folders": 68
     },
     {
       "pack": "taxonomy",
       "documentType": "Item",
-      "documents": 29,
+      "documents": 44,
       "mergedDuplicates": 0,
-      "entries": 29,
-      "folders": 10
+      "entries": 44,
+      "folders": 12
     }
   ]
 }

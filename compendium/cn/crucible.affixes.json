@@ -18,7 +18,8 @@
     "Damage": "伤害",
     "Resistances": "抗性",
     "Inflections": "屈折",
-    "Senses": "感官"
+    "Senses": "感官",
+    "Effects": "效果"
   },
   "entries": {
     "Acid Conversion": {
@@ -735,6 +736,91 @@
       "adjective": "察验",
       "description": "<p>@Action[default search]检定获得@Rule[dice.boon]{+2恩惠骰}。</p>",
       "name": "察验 Inspection"
+    },
+    "Calming": {
+      "adjective": "镇静",
+      "description": "<p>每当持有者陷入@Condition[enraged]状态时，此后缀每有一<strong>阶</strong>，该状态的持续时间便缩短 1 轮，最短为 1 轮。</p>",
+      "name": "镇静 Calming"
+    },
+    "Clarifying": {
+      "adjective": "清心",
+      "description": "<p>每当持有者陷入@Condition[confused]状态时，此后缀每有一<strong>阶</strong>，该状态的持续时间便缩短 1 轮，最短为 1 轮。</p>",
+      "name": "清心 Clarifying"
+    },
+    "Cohering": {
+      "adjective": "凝聚",
+      "description": "<p>每当持有者陷入@Condition[entropy]状态时，此后缀每有一<strong>阶</strong>，该状态的持续时间便缩短 1 轮，最短为 1 轮。</p>",
+      "name": "凝聚 Cohering"
+    },
+    "Hexbreaking": {
+      "adjective": "破咒",
+      "description": "<p>每当持有者陷入@Condition[hexed]状态时，此后缀每有一<strong>阶</strong>，该状态的持续时间便缩短 1 轮，最短为 1 轮。</p>",
+      "name": "破咒 Hexbreaking"
+    },
+    "Insulating": {
+      "adjective": "绝缘",
+      "description": "<p>每当持有者陷入@Condition[shocked]状态时，此后缀每有一<strong>阶</strong>，该状态的持续时间便缩短 1 轮，最短为 1 轮。</p>",
+      "name": "绝缘 Insulating"
+    },
+    "Liberating": {
+      "adjective": "解缚",
+      "description": "<p>每当持有者陷入@Condition[dominated]状态时，此后缀每有一<strong>阶</strong>，该状态的持续时间便缩短 1 轮，最短为 1 轮。</p>",
+      "name": "解缚 Liberating"
+    },
+    "Neutralizing": {
+      "adjective": "中和",
+      "description": "<p>每当持有者陷入@Condition[corroding]状态时，此后缀每有一<strong>阶</strong>，该状态的持续时间便缩短 1 轮，最短为 1 轮。</p>",
+      "name": "中和 Neutralizing"
+    },
+    "Orienting": {
+      "adjective": "辨向",
+      "description": "<p>每当持有者陷入@Condition[disoriented]状态时，此后缀每有一<strong>阶</strong>，该状态的持续时间便缩短 1 轮，最短为 1 轮。</p>",
+      "name": "辨向 Orienting"
+    },
+    "Preserving": {
+      "adjective": "防腐",
+      "description": "<p>每当持有者陷入@Condition[decaying]状态时，此后缀每有一<strong>阶</strong>，该状态的持续时间便缩短 1 轮，最短为 1 轮。</p>",
+      "name": "防腐 Preserving"
+    },
+    "Purging": {
+      "adjective": "净化",
+      "description": "<p>每当持有者陷入@Condition[poisoned]状态时，此后缀每有一<strong>阶</strong>，该状态的持续时间便缩短 1 轮，最短为 1 轮。</p>",
+      "name": "净化 Purging"
+    },
+    "Quenching": {
+      "adjective": "熄火",
+      "description": "<p>每当持有者陷入@Condition[burning]状态时，此后缀每有一<strong>阶</strong>，该状态的持续时间便缩短 1 轮，最短为 1 轮。</p>",
+      "name": "熄火 Quenching"
+    },
+    "Shading": {
+      "adjective": "遮光",
+      "description": "<p>每当持有者陷入@Condition[irradiated]状态时，此后缀每有一<strong>阶</strong>，该状态的持续时间便缩短 1 轮，最短为 1 轮。</p>",
+      "name": "遮光 Shading"
+    },
+    "Staunching": {
+      "adjective": "止血",
+      "description": "<p>每当持有者陷入@Condition[bleeding]状态时，此后缀每有一<strong>阶</strong>，该状态的持续时间便缩短 1 轮，最短为 1 轮。</p>",
+      "name": "止血 Staunching"
+    },
+    "Steadying": {
+      "adjective": "稳身",
+      "description": "<p>每当持有者陷入@Condition[staggered]状态时，此后缀每有一<strong>阶</strong>，该状态的持续时间便缩短 1 轮，最短为 1 轮。</p>",
+      "name": "稳身 Steadying"
+    },
+    "Steeling": {
+      "adjective": "壮胆",
+      "description": "<p>每当持有者陷入@Condition[frightened]状态时，此后缀每有一<strong>阶</strong>，该状态的持续时间便缩短 1 轮，最短为 1 轮。</p>",
+      "name": "壮胆 Steeling"
+    },
+    "Thawing": {
+      "adjective": "解冻",
+      "description": "<p>每当持有者陷入@Condition[freezing]状态时，此后缀每有一<strong>阶</strong>，该状态的持续时间便缩短 1 轮，最短为 1 轮。</p>",
+      "name": "解冻 Thawing"
+    },
+    "Unfettering": {
+      "adjective": "轻行",
+      "description": "<p>每当持有者陷入@Condition[slowed]状态时，此后缀每有一<strong>阶</strong>，该状态的持续时间便缩短 1 轮，最短为 1 轮。</p>",
+      "name": "轻行 Unfettering"
     }
   }
 }

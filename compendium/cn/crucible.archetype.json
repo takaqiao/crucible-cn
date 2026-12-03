@@ -5,7 +5,9 @@
     "Dragons": "巨龙",
     "Constructs": "构装体",
     "Elementals": "元素生物",
-    "Beasts": "野兽"
+    "Beasts": "野兽",
+    "Fey": "妖精",
+    "Ooze": "软泥怪"
   },
   "entries": {
     "Adult Drake": {
@@ -110,7 +112,7 @@
     },
     "Operator": {
       "name": "操作者 Operator",
-      "description": "<p>操作者是能够在紧张局势中周旋的专家，善于将敏锐的政治判断力与机敏和果断行动相结合。</p>"
+      "description": "<p>旁人都乱了阵脚，操作者仍能沉着应对。足以击倒寻常战士的伤势也无法让他们倒下。他们以冷酷的威吓摧垮对手的意志，遇到危机便果断行动。</p>"
     },
     "Pack Member": {
       "name": "群体成员 Pack Member",
@@ -199,6 +201,29 @@
     "Sorcerer": {
       "description": "在战斗中驾驭火焰与闪电的施法者。",
       "name": "术士 Sorcerer"
+    },
+    "Animated Blade": {
+      "description": "<p>这件武器由<strong>念力符文</strong>赋予活力，会向敌人发动攻击，造成@Rule[damageType.slashing]伤害。</p>",
+      "name": "活化刀剑 Animated Blade"
+    },
+    "Animated Bludgeon": {
+      "description": "<p>这件武器由<strong>念力符文</strong>赋予活力，会向敌人发动攻击，造成@Rule[damageType.bludgeoning]伤害。</p>",
+      "name": "活化钝器 Animated Bludgeon"
+    },
+    "Animated Needle": {
+      "description": "<p>这件武器由<strong>念力符文</strong>赋予活力，会向敌人发动攻击，造成@Rule[damageType.piercing]伤害。</p>",
+      "name": "活化尖针 Animated Needle"
+    },
+    "Blight Sludge": {
+      "name": "疫病污泥 Blight Sludge"
+    },
+    "Siren": {
+      "description": "<p>这类妖精让毫无戒心的猎物感到安心，随后突然翻脸，取其性命。</p>",
+      "name": "塞壬 Siren"
+    },
+    "Tormentor": {
+      "description": "这些生物以恐惧和绝望为食，用残酷的言辞、幻象和灵魂上的折磨摧垮猎物的意志。",
+      "name": "折磨者 Tormentor"
     }
   }
 }

@@ -10,7 +10,8 @@
     "Construct": "构装体",
     "Beast": "野兽",
     "Outsiders": "外来者",
-    "Ooze": "软泥怪"
+    "Ooze": "软泥怪",
+    "Fey": "妖精"
   },
   "entries": {
     "Amphibian": {
@@ -128,6 +129,29 @@
     "Moose": {
       "description": "<p>略显憨傻、鼻子弯曲的面容，丝毫无损这种有蹄动物高大魁梧的威势。</p>",
       "name": "驼鹿 Moose"
+    },
+    "Animated Armor": {
+      "name": "活化盔甲 Animated Armor"
+    },
+    "Cockatrice": {
+      "description": "<p>鸡蛇兽是长着公鸡脑袋、双足飞龙身躯的畸怪。它们有一项独特的本领，吐息攻击能将其他生物化为石像。</p>",
+      "name": "鸡蛇兽 Cockatrice"
+    },
+    "Frost Ooze": {
+      "description": "<p>这团冻僵的腐物不住翻涌，枯叶、骨头和漆黑的沼泥混在半透明的躯体里，令它显得浑浊。它蠕行所过之处泛起令人作呕的恶臭，寒霜也随之蔓延。冰晶在它体表不断凝结、迸裂，它的恶臭让四周的空气都带上了毒。</p>",
+      "name": "寒霜泥怪 Frost Ooze"
+    },
+    "Kelpie": {
+      "description": "<p>水妖马是能变换形貌的妖精，栖居在水中或岸边。它们本来的样子是一匹威风凛凛的骏马，只是鬃毛和尾巴仿佛由水草编成。它们能化作马匹或人型生物，常借此引诱毫无戒心的受害者走入水中溺亡。</p>",
+      "name": "水妖马 Kelpie"
+    },
+    "Kinetic Animation": {
+      "description": "<p>超魔法概念“念力”的化身。</p>",
+      "name": "念力活化物 Kinetic Animation"
+    },
+    "Naiad": {
+      "description": "<p>泉水仙女是守护淡水水域的水泽仙女，属于妖精。她们通常形似女性人型生物，每一位都与特定的一片水域相连，通常不愿远离。不过，若有需要或出于自己的意愿，泉水仙女也可以改与另一片水域结下羁绊。</p>",
+      "name": "泉水仙女 Naiad"
     }
   }
 }

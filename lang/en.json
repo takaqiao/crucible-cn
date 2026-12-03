@@ -10,8 +10,8 @@
       "Intellect": "<p>Intellect is a mental quickness attribute that reflects speed of thought and decisiveness of action. Intellect affects <strong>Initiative</strong> in taking action, the <strong>Reflex</strong> defense, and the size of <strong>Focus</strong> pool.</p>",
       "Presence": "<p>Presence is a mental resilience attribute describing a creature's force of personality, resolve, and self-belief. Presence affects <strong>Willpower</strong> defense and the size of <strong>Focus</strong> pool. Each point of Presence increases base <strong>Morale</strong> by 4.</p>",
       "Strength": "<p>Strength is a physical power attribute describing a creature's potency, brawn and might. Strength affects <strong>Fortitude</strong> defense, carrying <strong>Capacity</strong>, and the use of weaponry which scales with Strength. Each point of Strength increases base <strong>Health</strong> by 2.</p>",
-      "Toughness": "<p>Toughness is a physical resilience attribute describing physical hardiness and tenacity. Toughness affects the <strong>Fortitude</strong> defense. Each point of Toughness increases base <strong>Health</strong> by 4.</p>",
-      "Wisdom": "<p>Wisdom is a mental power attribute describing a creature's force of conviction, depth of knowledge, and patience. Wisdom affects <strong>Willpower</strong> defense and size of <strong>Focus</strong> pool. Each point of Wisdom increases base <strong>Morale</strong> by 2.</p>"
+      "Toughness": "<p>Toughness is a physical resilience attribute describing physical hardiness and tenacity. Toughness affects the <strong>Willpower</strong> defense. Each point of Toughness increases base <strong>Health</strong> by 4.</p>",
+      "Wisdom": "<p>Wisdom is a mental power attribute describing a creature's force of conviction, depth of knowledge, and patience. Wisdom affects <strong>Fortitude</strong> defense and size of <strong>Focus</strong> pool. Each point of Wisdom increases base <strong>Morale</strong> by 2.</p>"
     },
     "Dexterity": "Dexterity",
     "DexterityAbbr": "Dex",
@@ -46,9 +46,20 @@
       "RemoveFavorite": "Remove Favorite"
     },
     "DEFAULT_ACTIONS": {
+      "BypassLock": {
+        "Description": "You attempt to bypass a lock, forcing it open using @Rule[skill.athletics] or, if you have @UUID[Compendium.crucible.equipment.Item.lockpicks0000000] equipped, picking it using @Rule[skill.stealth]. An equipped @UUID[Compendium.crucible.equipment.Item.crowbar000000000] makes forcing a lock intuitive, and an equipped crowbar or set of lockpicks improves the attempt by its quality and enchantment.",
+        "Force": "Force Lock",
+        "Mechanism": "Bypass Mechanism",
+        "Name": "Bypass Lock",
+        "Pick": "Pick Lock"
+      },
       "Cast": {
         "Description": "Weave arcana to create a work of spellcraft.",
         "Name": "Cast Spell"
+      },
+      "Convalesce": {
+        "Description": "You devote your rest to tending your injuries. Remove 1 additional <strong>Wound</strong> when you <strong>Rest</strong>.",
+        "Name": "Convalesce"
       },
       "Defend": {
         "Description": "You concentrate effort on avoiding harm, heightening your physical defense. You gain the <strong>Guarded</strong> condition until the start of your next Turn.",
@@ -63,7 +74,7 @@
         "Name": "Escape"
       },
       "Fall": {
-        "Description": "You plummet to the surface beneath you. Falls of 11-30 feet challenge Reflex, dealing Bludgeoning damage to Health. Falls of more than 30 feet are a Severe hazard challenging Fortitude. Unless resisted, the creature falls Prone.",
+        "Description": "You plummet to the surface beneath you. Falls of 11-30 feet are a hazard challenging Reflex, dealing Bludgeoning damage to Health. Falls of more than 30 feet are a Severe hazard challenging Fortitude. Unless resisted, the creature falls Prone.",
         "Name": "Fall",
         "NameDistance": "Fall ({distance} feet)"
       },
@@ -76,6 +87,10 @@
       "Investiture": {
         "Description": "Spend time outside of Combat attuning to your equipped magic items, causing them to enter the Invested state.",
         "Name": "Investiture"
+      },
+      "Meditate": {
+        "Description": "You devote your rest to quieting your mind. Remove 1 additional <strong>Madness</strong> when you <strong>Rest</strong>.",
+        "Name": "Meditate"
       },
       "Move": {
         "Description": "Move a distance by spending an amount of Action that depends on your Stride and which movement action is used.",
@@ -94,7 +109,7 @@
         "Name": "Reload Weapon"
       },
       "Rest": {
-        "Description": "Spend ten hours to fully rest, including time to eat, sleep, tend to wounds, and recover resources. Delivers all <strong>Recover</strong> benefits, and heroes reduce accumulated <strong>Wounds</strong> and <strong>Madness</strong> by their character <strong>Level</strong>. Temporary effects with a longer duration also end.",
+        "Description": "Spend ten hours to fully rest, including time to eat, sleep, tend to wounds, and recover resources. Delivers all <strong>Recover</strong> benefits, and characters reduce their <strong>Wounds</strong> by their <strong>Level</strong> plus <strong>Toughness</strong>, and their <strong>Madness</strong> by their <strong>Level</strong> plus <strong>Presence</strong>. Temporary effects with a longer duration also end.",
         "Name": "Rest"
       },
       "Search": {
@@ -121,7 +136,8 @@
     },
     "EFFECTS": {
       "Add": "Add Effect",
-      "Delete": "Remove Effect"
+      "Delete": "Remove Effect",
+      "RemovableHint": "This effect may be removed by overcoming its removal difficulty. Leave the DC blank to derive it from the action's roll."
     },
     "FIELDS": {
       "actionHooks": {
@@ -314,8 +330,10 @@
       "DisarmTooltip": "This action, if successful, causes the target's weapon to be dropped.",
       "DualWield": "Dual Wield",
       "DualWieldTooltip": "This action requires wielding two separate weapons or being entirely unarmed to perform.",
+      "Elusive": "Elusive",
+      "ElusiveTooltip": "This action cannot be answered by a reaction which involves a Strike.",
       "Empowered": "Empowered",
-      "EmpoweredTooltip": "This action is powerful and deals additional damage, gaining a +6 damage bonus if successful.",
+      "EmpoweredTooltip": "This action is powerful and deals additional damage, gaining a +3 damage bonus if successful.",
       "Finesse": "Finesse",
       "FinesseTooltip": "This action requires a certain amount of finesse to perform. You must be wielding a weapon which scales using Dexterity.",
       "Flanking": "Flanking",
@@ -326,14 +344,22 @@
       "HarmlessTooltip": "This action does not impose a directly harmful effect, its damage multiplier is zero.",
       "Healing": "Healing",
       "HealingTooltip": "This action provides restoration by testing an ally's Wounds threshold.",
+      "Heavy": "Heavy",
+      "HeavyTooltip": "This action requires use of a heavy weapon.",
       "IconicSpell": "Iconic Spell",
       "IconicSpellTooltip": "This action is an Iconic Spell learned through mastery of its components.",
+      "Involuntary": "Involuntary",
+      "InvoluntaryTooltip": "This action happens to a creature rather than being chosen, so it occurs even while the creature is Incapacitated.",
+      "Irreversible": "Irreversible",
+      "IrreversibleTooltip": "This action cannot be reversed once confirmed, so a Gamemaster must confirm it manually.",
       "Keen": "Keen",
       "KeenTooltip": "This action is precise, lowering its Critical Success Threshold by 2 and making a Critical Hit more likely.",
       "MainHand": "Main-Hand",
       "MainHandTooltip": "This action utilizes your main-hand weapon to make an attack.",
       "Maintained": "Maintained",
       "MaintainedTooltip": "This action can be maintained, incurring its focus cost at the start of your turns.",
+      "Massive": "Massive",
+      "MassiveTooltip": "This action strikes with great force and has a +6 damage bonus.",
       "Mechanical": "Mechanical",
       "MechanicalTooltip": "This action requires use of a mechanical weapon.",
       "Melee": "Melee",
@@ -366,8 +392,12 @@
       "OffHandTooltip": "This action utilizes your off-hand weapon to make an attack.",
       "OneHand": "One-Handed",
       "OneHandTooltip": "This action requires wielding a one-handed weapon.",
+      "Party": "Party",
+      "PartyTooltip": "This action requires membership in the active party.",
       "Projectile": "Projectile",
       "ProjectileTooltip": "This action requires use of a projectile weapon.",
+      "QualityDuration": "Scaled Duration",
+      "QualityDurationTooltip": "The duration of this action's effects scales with the quality of its item.",
       "Rallying": "Rallying",
       "RallyingTooltip": "This action provides restoration by testing an ally's Madness threshold.",
       "Ranged": "Ranged",
@@ -376,14 +406,16 @@
       "ReactionTooltip": "This action can only be performed during some other creature's turn when its activation condition is met.",
       "Reload": "Reload",
       "ReloadTooltip": "This action reloads a ranged weapon which requires reloading.",
-      "Rest": "After Rest",
-      "RestTooltip": "This action may only be performed immediately after you confirm a Rest action, and only one such action may follow each Rest.",
+      "Rest": "During Rest",
+      "RestTooltip": "This action is performed as part of a Rest. Each character may perform one such action during a group Rest, or immediately after confirming a Rest of their own.",
       "Severe": "Severe",
       "SevereTooltip": "If the target of this action has Wounds and Madness resources, this action damages those resources directly regardless of their Health or Morale.",
       "Shield": "Shield",
       "ShieldTooltip": "This action requires wielding a shield to perform.",
       "Skill": "Skill",
       "SkillTooltip": "This action involves a targeted or opposed Skill check.",
+      "Slight": "Slight",
+      "SlightTooltip": "This action lands only a slight blow and has a -6 damage bonus.",
       "Spell": "Spell",
       "SpellTooltip": "This action involves spellcraft.",
       "Strike": "Strike",
@@ -406,7 +438,7 @@
       "Vocal": "Vocal",
       "VocalTooltip": "This action requires its user to speak or otherwise vocalize sound.",
       "Weakened": "Weakened",
-      "WeakenedTooltip": "This action is weaker than normal attacks and has a -6 damage bonus."
+      "WeakenedTooltip": "This action is weaker than normal attacks and has a -3 damage bonus."
     },
     "TAG_CATEGORIES": {
       "Attack": "Attack",
@@ -443,6 +475,7 @@
       "Fan": "Fan",
       "Movement": "Movement",
       "None": "None",
+      "Party": "Party",
       "Pulse": "Pulse",
       "Ray": "Ray",
       "Self": "Self",
@@ -451,17 +484,6 @@
       "Wall": "Wall"
     },
     "WARNINGS": {
-      "SPECIFIC": {
-        "DELAY": {
-          "AlreadyDelayed": "You may not delay your turn again this combat round."
-        },
-        "ESTOCADE": {
-          "RequiresOpening": "Estocade requires a target who is Exposed, Prone, Slowed, Staggered, Paralyzed, or Disarmed."
-        },
-        "REVIVE": {
-          "RequiresDead": "Revive requires a Dead target."
-        }
-      },
       "AlreadyConfirmed": "The action against you has already been confirmed and can no longer be reacted to.",
       "AuraNoToken": "You cannot use a self-emanating action without having a token on the scene!",
       "BadStatus": "You may not perform {action} while {status}.",
@@ -476,17 +498,20 @@
       },
       "CannotAffordMove": "{name} has insufficient action to move this distance which requires {cost}A!",
       "CannotConfirmTarget": "Cannot {change} {action} while the action it responds to is {state}.",
-      "CannotSpendAction":"{name} cannot spend Action because they are Incapacitated!",
+      "CannotReact": "You cannot perform {action} in reaction to {target}.",
+      "CannotReverse": "{action} is irreversible and cannot be reversed once confirmed.",
       "CannotSpendFocus": "{name} cannot spend Focus because they are currently {status}!",
       "CannotTargetSelf": "You cannot target yourself with this Action!",
       "CannotThrow": "You cannot throw this weapon.",
       "CannotUse": "{name} does not satisfy the prerequisites to use {action}.",
       "CannotUseReason": "{name} does not satisfy the prerequisites to use {action}: {reason}",
       "CannotUseTagGeneric": "with tag {tag}",
+      "CyclicEffects": "{action} cannot create effects which depend upon one another in a cycle.",
       "DirectMovementOnly": "This action requires a direct movement path with no intermediate waypoints.",
       "CannotHideEngaged": "You cannot Hide while you are engaged with an enemy.",
       "GemConjuredFlameShoddy": "A Shoddy quality Gem of Conjured Flame fails to summon any elemental.",
       "HideObservers": "Additional Observers",
+      "Incapacitated": "{name} cannot act while Incapacitated.",
       "IncorrectTargets": "You may only designate up to {number} {type} targets for {action}!",
       "InteractRange": "You are too far away to interact with that object.",
       "InvalidTarget": "You must designate at least one {type} target for {action}!",
@@ -501,20 +526,26 @@
       "MissingSummonEffect": "ActiveEffect data must be defined to track the non-permanent summon created by the action \"{action}\"",
       "MovementTooFar": "The planned movement path exceeds the maximum range allowed by this action.",
       "MovementTooShort": "The planned movement path does not meet the minimum range required by this action.",
+      "MustBeGrappling": "You may only perform the {action} action while Grappling a creature.",
       "MustFollowMainhandStrike": "You may only perform the {action} action after a basic Strike action with your mainhand weapon.",
-      "MustFollowMeleeDefense": "You may only perform the {action} action after defending a melee attack with a {defense}.",
       "MustFollowMeleeKill": "You may only perform the {action} action after incapacitating an enemy with a melee attack.",
+      "MustFollowMove": "You may only perform the {action} action immediately after a Move.",
       "MustFollowRanged": "You may only perform the {action} action after a ranged weapon attack.",
       "MustFollowRest": "You may only perform the {action} action immediately after a Rest.",
       "MustFollowStrike": "You may only perform the {action} action after a basic Strike action",
       "MustJoinParty": "You may only perform the {action} action as a member of the party.",
-      "MustReactHit": "You may only perform the {action} action in response to an attack that hit or glanced.",
+      "MustReactAttack": "You may only perform the {action} action in response to an attack.",
+      "MustReactDefense": "You may only perform the {action} action in response to an attack against your {defense} Defense.",
+      "MustReactMelee": "You may only perform the {action} action in response to a melee attack.",
+      "MustReactResult": "You may only perform the {action} action in response to an attack with the result {results}.",
       "MustReactSingleTarget": "You may only perform the {action} action in response to an action that had a single target.",
       "MustReactStrike": "You may only perform the {action} action in response to a weapon Strike.",
+      "MustReactTargeted": "You may only perform the {action} action in response to an attack against you.",
       "MustReload": "Your weapon requires reloading in order to use this action.",
       "MustScaleDex": "Every weapon used in this action must scale using dexterity.",
       "MustScaleStrength": "Every weapon used in this action must scale using strength.",
       "MustTargetTarget": "The {action} action may only be used on the target of the most recent action.",
+      "MustUseRestCard": "A party rest is underway; perform the {action} action from its chat card.",
       "NoAbility": "{actor} has no {ability} score, and therefore cannot use {action}.",
       "NoConsumable": "No consumable Item identified for action \"{action}\"",
       "NoConsumableUses": "Consumable item \"{item}\" has no uses remaining for Action \"{action}\"",
@@ -538,6 +569,7 @@
       "RequiresRanged": "This action requires a ranged weapon equipped.",
       "RequiresRune": "You must know the Rune required by this action.",
       "RequiresSlashingMelee": "{action} requires a melee weapon which deals slashing damage.",
+      "RequiresStatus": "{action} requires a creature which is {status}.",
       "RequiresTalisman": "{action} requires use of a Talisman weapon.",
       "RequiresTwoHanded": "This action requires a two-handed weapon equipped.",
       "RequireTemplate": "You must place a Measured Template to indicate the area of effect of {action}.",
@@ -545,6 +577,7 @@
       "Restrained": "You may not move while Restrained!",
       "Silenced": "You cannot use this action while Silenced.",
       "TargetTooLarge": "Target \"{target}\" is too large for {action}.",
+      "TargetTooSmall": "Target \"{target}\" is too small for {action}.",
       "UnimplementedTarget": "Automation for target type {type} for action {name} is not yet supported, you must manually target affected tokens.",
       "WeaponDropped": "Your weapon has been dropped and must be retrieved in order to use this action.",
       "WrongMovementToken": "You must move the token performing this action."
@@ -560,12 +593,8 @@
     "DelayLabel": "Delayed Initiative",
     "DelayTitle": "Delay Turn",
     "DragToHotbar": "Drag to the hotbar to create a Macro for this Action.",
-    "DurationRounds": "{value}R",
-    "DurationSeconds": "{value}S",
     "DurationUntilEnded": "Until Ended",
     "EffectSpecific": "Effect: {effect}",
-    "MaintainContent": "<p>Spend {cost} Focus to maintain {effect}?</p>",
-    "MaintainTitle": "Maintain Focus: {effect}",
     "NoTargets": "No Targets",
     "Overview": "Action Overview",
     "PlanMovement": "Plan Movement",
@@ -578,9 +607,11 @@
     "RequestRollsSuffix": "{label}: Request Rolls",
     "RequiresMovement": "You must plan a movement path before this action can be used.",
     "RequiresRegion": "You must place a Region before this action can be used.",
+    "Reversed": "Reversed",
     "SkillCheck": "{skill} Skill Check",
     "SkillCheckGeneric": "Skill Check",
     "StandardCheck": "Standard Check",
+    "SummonsFolder": "Summons",
     "Targets": "Targets",
     "TemplateTargets": "Template Targets",
     "Unconfirmed": "Unconfirmed",
@@ -598,34 +629,49 @@
       "Required": "You must choose an affix to amplify.",
       "Title": "Amplify Affix"
     },
+    "Beastmaster": {
+      "AlreadyBonded": "You already have a bonded companion.",
+      "NoCompanion": "You do not have a companion to release.",
+      "NoneChosen": "No companion selected.",
+      "NotEngagedByCompanion": "The target must be engaged by your companion.",
+      "WhichBond": "Which type of beast will you bond?"
+    },
     "Challenge": {
       "Dominance": "Dominance"
     },
     "DeathlessFury": {
       "CannotUse": "{name} can only enter a Deathless Fury while their Health does not exceed their Wounds."
     },
+    "Delay": {
+      "AlreadyDelayed": "You may not delay your turn again this combat round."
+    },
+    "Estocade": {
+      "RequiresOpening": "Estocade requires a target who is Exposed, Prone, Slowed, Staggered, Paralyzed, or Disarmed."
+    },
     "FieldStudy": {
-      "Effect": "Field Study: {knowledge}",
+      "Effect": "Field Study",
       "Label": "Topic of Study",
       "Required": "You must choose a field of Knowledge to study.",
       "Title": "Field Study"
     },
+    "FlankingManeuver": {
+      "NotEngaged": "The target must be engaged by the companion's master."
+    },
     "Gambit": {
       "AnteWon": "Gambit (+{count})",
-      "Charges": "Gambit ({count})",
       "ChargeDescription": "A number of Gambit charges that can be spent instead of <strong>Heroism</strong> to perform your \"All In\" action.",
-      "LoadedDice": "Loaded Dice"
+      "LoadedDice": "Loaded Dice",
+      "Name": "Gambit"
     },
     "Glide": {
       "MustDescend": "A glide must end at a lower elevation than where it began."
     },
     "Grapple": {
       "AlreadyGrappled": "{name} is already Grappled by another creature.",
-      "AlreadyGrappling": "You are already Grappling another creature.",
-      "TooLarge": "{name} is too large for you to Grapple."
+      "AlreadyGrappling": "You are already Grappling another creature."
     },
     "Grudgebearer": {
-      "Grudge": "Grudge: {target}"
+      "Grudge": "Grudge"
     },
     "ImbueAffix": {
       "AffixLabel": "Affix",
@@ -638,18 +684,38 @@
       "TierTooHigh": "That affix cannot be imbued at Tier 1.",
       "Title": "Imbue Affix"
     },
+    "LoyalProtector": {
+      "NotMaster": "You must target the companion's master."
+    },
+    "PetrifyingCloud": {
+      "Petrification": "Petrification",
+      "Stage": "Stage {stage}"
+    },
+    "Pickpocket": {
+      "Caught": "Caught",
+      "Feigned": "Feigned",
+      "Noticed": "Noticed",
+      "Perfect": "Perfect",
+      "Suspected": "Suspected"
+    },
+    "Regurgitate": {
+      "NotHeld": "You are not holding {target}."
+    },
     "Swallow": {
       "AlreadySwallowing": "You are already Swallowing another creature."
     },
     "Throw": {
       "NotGrappling": "You may only Throw a creature you are Grappling."
     },
+    "ThrowTorch": {
+      "LightName": "Thrown Torch ({actor})"
+    },
     "VowOfAnimus": {
-      "VowDescription": "You vowed to vanquish a specific foe who became the subject of your animus.",
-      "VowName": "Sworn Vow: {target}"
+      "VowDescription": "You vowed to vanquish a specific foe who became the subject of your animus."
     }
   },
   "ACTIVE_EFFECT": {
+    "ContextName": "{effect} ({context})",
     "ACTIONS": {
       "Create": "Create Effect",
       "Delete": "Delete Effect",
@@ -742,6 +808,7 @@
       "ResetTalentsTitle": "Reset Talents: {actor}",
       "ResolveProgress": "Go to the next progression step",
       "RollCheck": "Roll Check",
+      "SplitCurrency": "Split Currency Among Party",
       "SyncActor": "Sync from Compendium",
       "SyncActorContent": "<p>Re-apply this Actor's Talents, Ancestry, Background, Taxonomy, and Archetype from their current compendium versions.</p><p><strong>Any customizations made to those items on this Actor will be overwritten with the compendium defaults.</strong> Granted Talents, equipment, and spells which the sources no longer provide will be removed.</p>",
       "SyncActorResult": "Synced {actor}: refreshed {synced} Talents, removed {deleted}, re-applied {details} detail items.",
@@ -753,8 +820,10 @@
     },
     "ADVERSARY": {
       "ACTIONS": {
+        "CycleRank": "Cycle Rank",
         "DecreaseLevel": "Decrease Level",
-        "IncreaseLevel": "Increase Level"
+        "IncreaseLevel": "Increase Level",
+        "ResetAdjustment": "Reset Level and Rank"
       },
       "THREAT_RANKS": {
         "Boss": "Boss",
@@ -914,11 +983,30 @@
         "recover": "Recover",
         "rest": "Rest"
       },
+      "MILESTONES": {
+        "Award": "Award Milestone",
+        "Cumulative": "Cumulative",
+        "None": "No milestones have been earned yet.",
+        "Number": "Number",
+        "Reason": "Reason"
+      },
+      "TABS": {
+        "members": "Members",
+        "milestones": "Milestones"
+      },
       "REST": {
         "FIELDS": {
           "allowInterruption": {
             "label": "Allow Interruption",
             "hint": "If checked, it is possible for this rest to be interrupted by configured gameplay events."
+          },
+          "allowRestActions": {
+            "label": "Allow Rest Actions",
+            "hint": "If checked, each resting character may perform one rest action as part of the rest."
+          },
+          "designation": {
+            "label": "Rest Action",
+            "hint": "The rest action this character will attempt during the rest."
           },
           "hours": {
             "label": "Hours of Rest",
@@ -929,10 +1017,33 @@
             "hint": "Each selected character will perform the Rest action."
           }
         },
+        "STATUSES": {
+          "Cancelled": "Cancelled",
+          "Complete": "Complete",
+          "Interrupted": "Interrupted",
+          "Planning": "Planning",
+          "Ready": "Ready",
+          "Rolling": "Rolling"
+        },
+        "WARNINGS": {
+          "NoGM": "A Gamemaster must be connected to designate a rest action."
+        },
+        "Abstain": "No Rest Action",
+        "CardTitle": "{name} Rest ({hours} Hours)",
         "Confirm": "Begin Rest",
+        "ConfirmRest": "Confirm Rest",
         "ContinuationHint": "This rest is being continued from a previous rest that was interrupted. {hoursCompleted} of {hoursRequired} hours have been completed.",
+        "Designate": "Choose Rest Action",
+        "DesignateTitle": "{name}: Rest Action",
+        "HideResult": "Hide Result",
         "Interrupted": "Your rest has been interrupted after {hours} hours!",
-        "Title": "Confirm Group Rest"
+        "NoChanges": "No recovery needed",
+        "Perform": "Perform Rest Action",
+        "Resolved": "Rest action resolved",
+        "ReturnToPlanning": "Return to Planning",
+        "ShowResult": "Show Result",
+        "Title": "Confirm Group Rest",
+        "Undecided": "Undecided"
       },
       "WARNINGS": {
         "NoAddSelf": "You cannot add your own group!",
@@ -1001,6 +1112,7 @@
         "ActionsGeneral": "General Actions",
         "ActionsMovement": "Movement Actions",
         "ActionsReaction": "Reactions",
+        "ActionsRest": "Rest Actions",
         "ActionsSpell": "Spellcraft Actions",
         "ActionsSummon": "Summon Actions",
         "EffectsDisabled": "Disabled Effects",
@@ -1047,12 +1159,15 @@
       "UnderspentTalent": "Spend Talent Points"
     },
     "Details": "Details",
+    "DifficultTerrain": "Difficult Terrain",
     "DisarmedStatus": "Disarmed!",
+    "ExtremeTerrain": "Extreme Terrain",
     "FreeMovement": "Free Movement",
     "FullyEngaged": "Fully Engaged",
     "KnowledgeSpecific": "Knowledge: {knowledge}",
     "LanguageSpecific": "Language: {language}",
     "LevelSpecific": "Level {level}",
+    "NormalTerrain": "Normal Terrain",
     "ProgressionRequirements": "Progression Requirements",
     "TrainingSpecific": "{training} {points}",
     "ResistanceSpecific": "Resistance: {resistance}",
@@ -1076,7 +1191,7 @@
       },
       "itemTypes": {
         "label": "Item Types",
-        "hint": "Which item types this affix can be applied to. If no specific types are checked, then all item types are allowed."
+        "hint": "Which item types or categories this affix can be applied to. An item qualifies if it matches any selection. If nothing is selected, then all item types are allowed."
       },
       "properties": {
         "label": "Affix Properties"
@@ -1100,6 +1215,7 @@
       "Cursed": "Cursed"
     },
     "SUPPRESSION": {
+      "Broken": "Suppressed while the item is broken",
       "Duplicate": "Superseded by another instance of the same affix"
     },
     "WARNINGS": {
@@ -1108,6 +1224,7 @@
     "CursedName": "Cursed {name}",
     "ConfigIdentity": "Affix Identity",
     "ConfigTier": "Tier Configuration",
+    "ItemTypeAny": "Any {type}",
     "TierRestriction": "Tier Range",
     "Prefixes": "Prefixes",
     "Suffixes": "Suffixes",
@@ -1156,6 +1273,10 @@
         "temperature.label": "Body Temperature"
       },
       "movement": {
+        "heightRatio": {
+          "hint": "The standing height of this Ancestry as a multiple of its Size. Height is Size times this ratio, rounded to the nearest foot.",
+          "label": "Height Ratio"
+        },
         "label": "Movement",
         "size": {
           "hint": "The size of this ancestry in grid spaces.",
@@ -1340,10 +1461,10 @@
         "Label": "Currency",
         "Total": "Total"
       },
-      "Cost": "{award} cost paid by:",
-      "CostSplit": "{award} cost split between:",
-      "Reward": "{award} granted to:",
-      "RewardSplit": "{award} split between:"
+      "Cost": "Cost Paid",
+      "CostSplit": "Cost Split",
+      "Reward": "Reward Granted",
+      "RewardSplit": "Reward Split"
     },
     "TOOLTIPS": {
       "Currency": "Award Currency",
@@ -1415,20 +1536,46 @@
     }
   },
   "BASE_EFFECT": {
-    "Difficulty": "Difficulty {dc}",
+    "Difficulty": "Removal {dc}",
     "Suspended": "Suspended",
     "ACTIONS": {
       "AddDoT": "Add Damage Over Time",
-      "DeleteDoT": "Remove Damage Over Time"
+      "DeleteDoT": "Remove Damage Over Time",
+      "Maintain": "Maintain",
+      "MaintainCost": "Maintain ({cost} Focus)",
+      "MaintainDetail": "Continue to maintain {effect}.",
+      "MaintainName": "Maintain {effect}"
     },
     "PROPERTIES": {
+      "Deployed": "Deployed",
+      "DeployedTooltip": "This effect exists because its origin item was dropped, placed, or thrown. Recovering that item ends the effect.",
       "Magical": "Magical",
-      "MagicalTooltip": "This effect is magical in nature and may be removed by anti-magic abilities."
+      "MagicalTooltip": "This effect is magical in nature and may be removed by anti-magic abilities.",
+      "Maintained": "Maintained",
+      "MaintainedTooltip": "This effect lapses at the end of your turn unless you maintain it.",
+      "Removable": "Removable",
+      "RemovableTooltip": "This effect may be removed by overcoming its removal difficulty."
     },
     "SECTIONS": {
       "DoT": "Damage Over Time",
       "General": "General",
       "Removal": "Removal"
+    },
+    "SUPPRESSION": {
+      "Incapacitated": "Suppressed while Incapacitated",
+      "Maintenance": "Requires Maintenance",
+      "Source": "Suppressed while its Source is Inactive"
+    },
+    "MAINTENANCE": {
+      "EndConfirm": "Maintaining {effect} will end {effects}, which you can no longer maintain.",
+      "EndHint": "You cannot maintain more effects. Choose {count} to end so that you can maintain {effect}.",
+      "EndLabel": "Effects to End",
+      "EndTitle": "End Maintained Effects"
+    },
+    "WARNINGS": {
+      "MaintainedCancelled": "{action} was cancelled; no maintained effects were ended.",
+      "MaintainOwnTurn": "{name} can only maintain effects during their own turn.",
+      "MaintenanceNotDue": "{effect} does not require maintenance right now."
     },
     "FIELDS": {
       "dc": {
@@ -1460,6 +1607,7 @@
       },
       "maintenance": {
         "cost": {
+          "hint": "The Focus spent each turn to keep this effect from lapsing.",
           "label": "Maintenance Cost"
         },
         "hands": {
@@ -1479,6 +1627,10 @@
       "summons": {
         "hint": "The summoned Tokens dependent on this effect.",
         "label": "Summons"
+      },
+      "suppression": {
+        "hint": "Reasons this effect is currently suppressed.",
+        "label": "Suppression"
       }
     }
   },
@@ -1494,7 +1646,6 @@
       "EffectGainedDuration": "Gained ({duration})",
       "HeaderEnd": "{actor} - Turn End",
       "HeaderStart": "{actor} - Turn Start",
-      "Maintaining": "{effect} (Maintaining)",
       "TableTitleEffects": "Effect Changes",
       "TableTitleResources": "Resource Changes"
     },
@@ -1565,6 +1716,18 @@
     "VisualizeFlanking": "Visualize Flanking"
   },
   "CRUCIBLE": {
+    "MIGRATION": {
+      "STEPS": {
+        "detailItems": "Synchronizing Detail Items",
+        "flankedEffects": "Removing Retired Flanking Effects",
+        "heroTalents": "Resetting Hero Talents",
+        "talismanIdentifiers": "Renaming Talisman Identifiers",
+        "worldActors": "Synchronizing World Actors",
+        "worldEquipment": "Synchronizing World Equipment"
+      },
+      "Progress": "Migrating World Data: {step} ({index} of {total})",
+      "Title": "Migrating World Data"
+    },
     "SHEETS": {
       "Accessory": "Crucible Accessory Sheet",
       "ActionBehavior": "Crucible Action Behavior Sheet",
@@ -1589,10 +1752,11 @@
     },
     "Base": "Base",
     "Bonus": "Bonus",
+    "Parenthetical": "{label} ({detail})",
     "Rules": "Crucible Rules",
     "Scaled": "Scaled",
     "Scaling": "Scaling",
-    "Syncing": "Synchronizing Talents & Spells"
+    "SendChatReadaloud": "Send to Chat"
   },
   "CURRENCY_DENOMINATIONS": {
     "CP": {
@@ -1670,6 +1834,7 @@
     "WoundsShort": "Healing"
   },
   "DETECTION_MODES": {
+    "Blindsight": "Blindsight",
     "BloodSense": "Blood Sense",
     "Echolocation": "Echolocation",
     "SenseCreature": "Sense Creature",
@@ -1752,6 +1917,7 @@
     "DC": "DC",
     "DCAdditionalPassive": "{dcLabel}, Passive",
     "DCAdditionalGroup": "{dcLabel}, Group",
+    "DCMinimum": "{dc}+",
     "DCSpecific": "DC {dc}",
     "DCTargetSpecific": "{skill} DC Target",
     "DiceTotal": "Dice Total",
@@ -1772,6 +1938,47 @@
       "damage": "Damage"
     }
   },
+  "ENCOUNTER": {
+    "DIFFICULTIES": {
+      "Challenging": "Challenging",
+      "Deadly": "Deadly",
+      "Easy": "Easy",
+      "Hopeless": "Hopeless",
+      "Moderate": "Moderate",
+      "Trivial": "Trivial"
+    },
+    "AdversaryThreat": "Adversary Threat",
+    "OngoingCombat": "Ongoing Combat",
+    "PartyThreat": "Party Threat",
+    "Threat": "Threat {threat}",
+    "ThreatDifficulty": "Threat {threat} ({difficulty})"
+  },
+  "FOOTFALLS": {
+    "FIELDS": {
+      "material": {
+        "hint": "What this surface is made of, which determines how footfalls on it sound.",
+        "label": "Material"
+      },
+      "materialPriority": {
+        "hint": "Where material Regions overlap, the highest priority wins. Raise it only on a small accent Region placed over a larger base Region.",
+        "label": "Material Priority"
+      },
+      "materialVolume": {
+        "hint": "The material fills the Region's whole elevation range, like a body of water, rather than lying only on its surfaces.",
+        "label": "Material Fills Volume"
+      }
+    },
+    "Legend": "Footfalls",
+    "MATERIALS": {
+      "Grass": "Grass",
+      "Ice": "Ice",
+      "Metal": "Metal",
+      "Snow": "Snow",
+      "Stone": "Stone",
+      "Water": "Water",
+      "Wood": "Wood"
+    }
+  },
   "HOOKS": {
     "NoModuleHooks": "No module hooks are registered for this identifier.",
     "ToggleSource": "Toggle Source"
@@ -1779,6 +1986,7 @@
   "HAZARD": {
     "DefaultActor": "Environment",
     "DefaultName": "Environmental Hazard",
+    "EnvironmentTalent": "Omniscient Environment",
     "Falling": "Falling",
     "Hazard": "Hazard",
     "Parenthetical": "{label} ({tags})",
@@ -1955,6 +2163,7 @@
       "PriceMax": "Maximum Price",
       "BaseItem": "Base Item",
       "ItemTypes": "Item Types",
+      "ItemTypesHint": "Restrict base items to these types or categories. If nothing is selected, then any enchantable item is allowed.",
       "Quality": "Quality Tier",
       "QualityAny": "Any",
       "Generate": "Generate",
@@ -1969,6 +2178,7 @@
     "QualityShoddy": "Shoddy",
     "QualityStandard": "Standard",
     "QualitySuperior": "Superior",
+    "QuantityMultiple": "(&times;{quantity})",
     "QuantityNone": "None"
   },
   "KEYBINDINGS": {
@@ -2038,6 +2248,10 @@
           "hint": "How frequently should this action be able to be applied to a triggering token?",
           "label": "Frequency"
         },
+        "immediate": {
+          "hint": "Also perform this action against eligible tokens within the region when it is first placed.",
+          "label": "Trigger Immediately"
+        },
         "origin": {
           "hint": "The effect responsible for tracking the existence of this behavior.",
           "label": "Origin"
@@ -2046,6 +2260,7 @@
       "FREQUENCIES": {
         "every": "Every Time",
         "once": "Once",
+        "oncePerActor": "Once per Actor",
         "roundActor": "Once per Round per Actor"
       },
       "TABS": {
@@ -2399,6 +2614,8 @@
       "PushAdj": "Repellent",
       "Quicken": "Quicken",
       "QuickenAdj": "Quickened",
+      "Reach": "Reach",
+      "ReachAdj": "Reaching",
       "React": "React",
       "ReactAdj": "Reactive",
       "Reshape": "Reshape",
@@ -2472,6 +2689,8 @@
       "NotConfigured": "This Iconic Spell is not yet fully configured. It requires all three spellcraft components to be defined.",
       "SorcererNoIconic": "As a {talent}, you cannot cast Iconic Spells."
     },
+    "ComposedDescription": "A composed spell using the {rune} Rune and the {gesture} Gesture.",
+    "ComposedDescriptionInflected": "A composed spell using the {rune} Rune, the {gesture} Gesture, and the {inflection} Inflection.",
     "DamageType": "Damage Type",
     "Iconic": "Iconic Spell",
     "IconicPl": "Iconic Spells",
@@ -2494,7 +2713,10 @@
       "PurchaseTitle": "Purchase Talent: {name}",
       "Remove": "<p>Remove talent <strong>{name}</strong>, reclaiming 1 Talent Point?</p>",
       "RemoveTitle": "Remove Talent: {name}",
-      "Reset": "Reset"
+      "Reset": "Reset",
+      "ShowTalents": "Show Compendium Talents",
+      "ShowSheet": "Show Character Sheet",
+      "ToggleSearch": "Toggle Talent Search"
     },
     "FIELDS": {
       "actions": {
@@ -2511,6 +2733,10 @@
       "iconicSpells": {
         "hint": "A number of Iconic Spell slots that are granted by this Talent.",
         "label": "Iconic Spells"
+      },
+      "keywords": {
+        "hint": "Playstyles this Talent is especially valuable for, used to find Talents in the Talent Tree. Assign a keyword only when the Talent is clearly more valuable to a character built around it than to a typical character.",
+        "label": "Keywords"
       },
       "nodes": {
         "hint": "Assign this Talent to be purchased from one or more particular nodes in the Talent Tree.",
@@ -2531,6 +2757,31 @@
         "label": "Provided Training"
       }
     },
+    "FILTER": {
+      "Clear": "Clear Filters",
+      "FIELDS": {
+        "ability": {
+          "label": "Ability"
+        },
+        "keywords": {
+          "label": "Keywords"
+        },
+        "levels": {
+          "label": "Level"
+        },
+        "query": {
+          "label": "Search"
+        },
+        "playstyle": {
+          "label": "Playstyle"
+        },
+        "training": {
+          "label": "Proficiency"
+        }
+      },
+      "Matches": "{talents} Talents in {nodes} Nodes",
+      "QueryPlaceholder": "Talent or action name"
+    },
     "HOOKS": {
       "GroupAction": "Action Usage",
       "GroupCombat": "Combat Turns",
@@ -2538,6 +2789,37 @@
       "GroupPreparation": "Actor Data Preparation",
       "GroupSpellcraft": "Spellcraft Preparation",
       "Register": "Register Hook Function"
+    },
+    "KEYWORDS": {
+      "Defensive": "Defensive",
+      "HeavyArmor": "Heavy Armor",
+      "Initiative": "Initiative",
+      "LightArmor": "Light Armor",
+      "MediumArmor": "Medium Armor",
+      "Melee": "Melee",
+      "Ranged": "Ranged",
+      "Rest": "Rest",
+      "Senses": "Senses",
+      "Spellcraft": "Spellcraft",
+      "Toolbelt": "Toolbelt",
+      "Unarmored": "Unarmored",
+      "Utility": "Utility"
+    },
+    "KEYWORD_GROUPS": {
+      "Armor": "Armor",
+      "Damage": "Damage",
+      "Defense": "Defense",
+      "FightingStyle": "Fighting Style",
+      "Playstyle": "Playstyle",
+      "Resources": "Resources",
+      "Restoration": "Restoration",
+      "SpellComponents": "Spell Components",
+      "Tactics": "Tactics",
+      "TargetDefense": "Target Defense",
+      "TargetResource": "Target Resource",
+      "Time": "Time",
+      "Toolbelt": "Toolbelt",
+      "Weapons": "Weapons"
     },
     "LABELS": {
       "Points": {
@@ -2650,6 +2932,10 @@
         "label": "Identifier"
       },
       "movement": {
+        "heightRatio": {
+          "hint": "The standing height of this creature as a multiple of its Size. Height is Size times this ratio, rounded to the nearest foot.",
+          "label": "Height Ratio"
+        },
         "label": "Movement",
         "size": {
           "hint": "The size of this adversary in grid spaces.",
@@ -2789,6 +3075,9 @@
       "group": "Group",
       "hero": "Hero"
     },
+    "ChatMessage": {
+      "rest": "Group Rest"
+    },
     "Item": {
       "accessory": "Accessory",
       "ancestry": "Ancestry",
@@ -2825,6 +3114,18 @@
     "NextLevel": "Advancement progress towards next level",
     "SkillPoints": "Spend available Skill Points by increasing your Skill ranks.",
     "TalentPoints": "Spend available Talent Points by opening the Talent Tree."
+  },
+  "WALL": {
+    "FIELDS": {
+      "force": {
+        "hint": "The DC for an Athletics skill check to force this door open, if locked.",
+        "label": "Door Force DC"
+      },
+      "pick": {
+        "hint": "The DC for a Stealth skill check to pick this door's lock, if locked.",
+        "label": "Door Pick DC"
+      }
+    }
   },
   "WARNING": {
     "AbilityCannotDecrease": "You cannot decrease this Ability further.",

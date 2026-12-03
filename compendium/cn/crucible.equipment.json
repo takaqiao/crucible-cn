@@ -56,7 +56,7 @@
       "actions": {
         "alchemistsFire": {
           "name": "炼金火焰 Alchemist's Fire",
-          "description": "<p>你掷出@ref[item.name]，造成@Rule[action.weakened]的即时<strong>火焰</strong>伤害，并使所有位于 4 英尺半径<strong>爆破</strong>范围内且未能避开此次攻击的敌人陷入@Condition[burning]状态。</p><p>燃烧伤害的数值及其持续时间取决于@ref[item.name]的品质：</p><ul><li><p><strong>粗糙</strong> - 2 伤害，持续 2 轮</p></li><li><p><strong>标准</strong> - 3 伤害，持续 3 轮</p></li><li><p><strong>精良</strong> - 4 伤害，持续 4 轮</p></li><li><p><strong>卓越</strong> - 6 伤害，持续 5 轮</p></li><li><p><strong>大师级</strong> - 8 伤害，持续 6 轮</p></li></ul>",
+          "description": "<p>你掷出@ref[item.name]。半径 4 英尺的<strong>爆破</strong>范围内，所有未能避开此次攻击的敌人立即受到@Rule[action.slight]的@Rule[damageType.fire]伤害，并陷入@Condition[burning]状态。</p><p>燃烧伤害的数值及其持续时间取决于@ref[item.name]的品质：</p><ul><li><p>@Rule[quality.shoddy] - 2 点伤害，持续 2 轮</p></li><li><p>@Rule[quality.standard] - 3 点伤害，持续 3 轮</p></li><li><p>@Rule[quality.fine] - 4 点伤害，持续 4 轮</p></li><li><p>@Rule[quality.superior] - 6 点伤害，持续 5 轮</p></li><li><p>@Rule[quality.masterwork] - 8 点伤害，持续 6 轮</p></li></ul>",
           "effects": [
             {
               "name": "炼金火焰 Alchemist's Fire"
@@ -186,7 +186,7 @@
       "actions": {
         "causticPhial": {
           "name": "腐蚀瓶 Caustic Phial",
-          "description": "<p>你掷出@ref[item.name]，造成@Rule[action.weakened]的即时<strong>强酸</strong>伤害，并使所有未能避开此次攻击、位于 4 英尺半径内<strong>爆破</strong>范围的敌人陷入@Condition[corroding]状态。</p><p>腐蚀伤害的数值及其持续时间取决于@ref[item.name]的品质：</p><ul><li><p><strong>粗糙</strong> - 2 伤害，持续 2 轮</p></li><li><p><strong>标准</strong> - 3 伤害，持续 3 轮</p></li><li><p><strong>精良</strong> - 4 伤害，持续 4 轮</p></li><li><p><strong>卓越</strong> - 6 伤害，持续 5 轮</p></li><li><p><strong>大师级</strong> - 8 伤害，持续 6 轮</p></li></ul>",
+          "description": "<p>你掷出@ref[item.name]。半径 4 英尺的<strong>爆破</strong>范围内，所有未能避开此次攻击的敌人立即受到@Rule[action.slight]的@Rule[damageType.acid]伤害，并陷入@Condition[corroding]状态。</p><p>腐蚀伤害的数值及其持续时间取决于@ref[item.name]的品质：</p><ul><li><p>@Rule[quality.shoddy] - 2 点伤害，持续 2 轮</p></li><li><p>@Rule[quality.standard] - 3 点伤害，持续 3 轮</p></li><li><p>@Rule[quality.fine] - 4 点伤害，持续 4 轮</p></li><li><p>@Rule[quality.superior] - 6 点伤害，持续 5 轮</p></li><li><p>@Rule[quality.masterwork] - 8 点伤害，持续 6 轮</p></li></ul>",
           "effects": [
             {
               "name": "腐蚀瓶 Caustic Phial"
@@ -1040,7 +1040,7 @@
       "actions": {
         "readScroll": {
           "name": "阅读卷轴 Read Scroll",
-          "description": "<p>阅读此法术卷轴，暂时获得其施法构成的知识，持续10分钟。</p><p>你在任意时刻只能有一个法术卷轴效果处于主动状态。阅读另一张卷轴会替换当前的任何效果。</p>",
+          "description": "<p>阅读此法术卷轴，你会暂时掌握其中的施法构成，持续 1 小时。</p><p>同一时间只能有一个法术卷轴效果对你生效。阅读另一张卷轴会替换当前效果。</p>",
           "effects": [
             {}
           ]
@@ -1055,7 +1055,7 @@
       "actions": {
         "readScroll": {
           "name": "阅读卷轴 Read Scroll",
-          "description": "<p>阅读此法术卷轴，暂时获得其施法构成的知识，持续10分钟。</p><p>你在任意时刻只能有一个法术卷轴效果处于主动状态。阅读另一张卷轴会替换当前的任何效果。</p>",
+          "description": "<p>阅读此法术卷轴，你会暂时掌握其中的施法构成，持续 1 小时。</p><p>同一时间只能有一个法术卷轴效果对你生效。阅读另一张卷轴会替换当前效果。</p>",
           "effects": [
             {}
           ]
@@ -1232,7 +1232,7 @@
       "actions": {
         "readScroll": {
           "name": "阅读卷轴 Read Scroll",
-          "description": "<p>阅读此法术卷轴，暂时获得其施法构成的知识，持续10分钟。</p><p>你在任意时刻只能有一个法术卷轴效果处于主动状态。阅读另一张卷轴会替换当前的任何效果。</p>",
+          "description": "<p>阅读此法术卷轴，你会暂时掌握其中的施法构成，持续 1 小时。</p><p>同一时间只能有一个法术卷轴效果对你生效。阅读另一张卷轴会替换当前效果。</p>",
           "effects": [
             {}
           ]
@@ -1260,7 +1260,7 @@
       "actions": {
         "electrochargeAmpoule": {
           "name": "电荷安瓿 Electrocharge Ampoule",
-          "description": "<p>你掷出@ref[item.name]，对放电半径内所有未能躲开攻击的敌人造成减弱的<strong>电击</strong>伤害，并使其短暂@Condition[staggered]。<strong>放电</strong>的半径取决于炸弹的品质：</p><ul><li><p><strong>粗糙</strong> - 3英尺</p></li><li><p><strong>标准</strong> - 4英尺</p></li><li><p><strong>精良</strong> - 6英尺</p></li><li><p><strong>卓越</strong> - 8英尺</p></li><li><p><strong>大师级</strong> - 10英尺</p></li></ul>"
+          "description": "<p>你掷出@ref[item.name]，对放电半径内所有未能躲开攻击的敌人造成@Rule[action.slight]的@Rule[damageType.electricity]伤害，并使其短暂陷入@Condition[staggered]。<strong>放电</strong>的半径取决于炸弹的品质：</p><ul><li><p>@Rule[quality.shoddy] - 3 英尺</p></li><li><p>@Rule[quality.standard] - 4 英尺</p></li><li><p>@Rule[quality.fine] - 6 英尺</p></li><li><p>@Rule[quality.superior] - 8 英尺</p></li><li><p>@Rule[quality.masterwork] - 10 英尺</p></li></ul>"
         }
       }
     },
@@ -1293,7 +1293,7 @@
       "actions": {
         "frostFlask": {
           "name": "霜滴小瓶 Frostdrop Phial",
-          "description": "<p>你掷出@ref[item.name]，对爆炸半径内所有未能躲开攻击的敌人造成减弱的<strong>寒冷</strong>伤害，并使其短暂@Condition[slowed]。<strong>爆破</strong>的半径取决于炸弹的品质：</p><ul><li><p><strong>粗糙</strong> - 3英尺</p></li><li><p><strong>标准</strong> - 4英尺</p></li><li><p><strong>精良</strong> - 6英尺</p></li><li><p><strong>卓越</strong> - 8英尺</p></li><li><p><strong>大师级</strong> - 10英尺</p></li></ul>"
+          "description": "<p>你掷出@ref[item.name]，对爆炸半径内所有未能躲开攻击的敌人造成@Rule[action.slight]的@Rule[damageType.cold]伤害，并使其短暂陷入@Condition[slowed]。<strong>爆破</strong>的半径取决于炸弹的品质：</p><ul><li><p>@Rule[quality.shoddy] - 3 英尺</p></li><li><p>@Rule[quality.standard] - 4 英尺</p></li><li><p>@Rule[quality.fine] - 6 英尺</p></li><li><p>@Rule[quality.superior] - 8 英尺</p></li><li><p>@Rule[quality.masterwork] - 10 英尺</p></li></ul>"
         }
       }
     },
@@ -1343,12 +1343,12 @@
     "Omniglot Decoction": {
       "name": "通译药汤 Omniglot Decoction",
       "description": {
-        "public": "<p>一种出人意料稀薄的液体，尝起来带着泥土与草药的味道。</p>"
+        "public": "<p>这淡绿色的药液出奇地稀薄，尝起来带着泥土和草药的味道。药液顺滑入喉，在舌面和喉咙里留下一阵舒适的酥麻感。</p>"
       },
       "actions": {
         "omniglotDecoction": {
           "name": "通译药汤 Omniglot Decoction",
-          "description": "<p>饮下后，此药汤赋予饮用者一种奇妙的能力：读懂、说出并理解各种语言。其品质决定效果持续时间：</p><ul><li><p><strong>粗糙</strong> - 10 分钟</p></li><li><p><strong>标准</strong> - 1 小时</p></li><li><p><strong>精良</strong> - 4 小时</p></li><li><p><strong>卓越</strong> - 12 小时</p></li><li><p><strong>大师级</strong> - 24 小时</p></li></ul>"
+          "description": "<p>饮用者能够读懂任何书面语言，也能用任何可以开口说出的语言流利交谈。药汤的品质决定此效果的持续时间：</p><ul><li><p><strong>粗糙</strong> - 15 分钟</p></li><li><p><strong>标准</strong> - 1 小时</p></li><li><p><strong>精良</strong> - 4 小时</p></li><li><p><strong>卓越</strong> - 12 小时</p></li><li><p><strong>大师级</strong> - 24 小时</p></li></ul>"
         }
       }
     },
@@ -1465,7 +1465,7 @@
           "name": "滑翔 Glide"
         },
         "potionGliding": {
-          "description": "<p>在此药水的效果持续期间，饮用者获得@UUID[Compendium.crucible.adversary-talents.Item.glider0000000000]{滑翔者}天赋的益处，如同自身拥有该特性的生物，将原本的坠落转化为受控的<strong>滑翔</strong>。</p><p>药水的品质决定此效果的持续时间：</p><ul><li><p><strong>粗糙</strong>- 10分钟</p></li><li><p><strong>标准</strong> - 1小时</p></li><li><p><strong>精良</strong> - 4小时</p></li><li><p><strong>卓越</strong> - 12小时</p></li><li><p><strong>大师级</strong>- 24小时</p></li></ul>",
+          "description": "<p>药效持续期间，饮用者如同天生具备此特性的生物一样，获得@UUID[Compendium.crucible.adversary-talents.Item.glider0000000000]{滑翔者}天赋的益处，可将原本的坠落转为受控的<strong>滑翔</strong>。</p><p>药水的品质决定此效果的持续时间：</p><ul><li><p><strong>粗糙</strong> - 15 分钟</p></li><li><p><strong>标准</strong> - 1 小时</p></li><li><p><strong>精良</strong> - 4 小时</p></li><li><p><strong>卓越</strong> - 12 小时</p></li><li><p><strong>大师级</strong> - 24 小时</p></li></ul>",
           "name": "滑翔药水 Potion of Gliding"
         }
       }
@@ -1480,6 +1480,70 @@
       "name": "霜晶 Rime Crystal",
       "description": {
         "public": "<p>一片蓝白色水晶碎片，触手冰凉，表面覆着一层薄霜。施法者可以通过这件护符施法，或用它打击敌人，造成@Rule[damageType.cold]伤害。</p>"
+      }
+    },
+    "Hobble Stakes": {
+      "name": "绊足桩 Hobble Stakes",
+      "description": {
+        "public": "<p>这个陷阱由几根细长的尖桩组成，每根都超过一英尺长，桩尖朝上，密密地排在一起。体型较小的生物可以轻松从桩间穿过，大型生物一脚踩下，尖桩便会刺穿它的脚掌。</p>"
+      },
+      "actions": {
+        "hobbleStakesArm": {
+          "description": "<p>布设陷阱会在半径 2 英尺的圆形区域内放置一个危害，触发时便会产生效果。</p><p>只有@Rule[movement.size]{体型}达到 6 或更大的生物才会触发此陷阱。布设陷阱的生物进行一次@Rule[skill.wilderness]技能攻击，对抗触发者的@Rule[defense.reflex]防御。若未能抵抗，触发者会受到@Rule[damageType.piercing]伤害，并陷入@Condition[bleeding]和@Condition[slowed]。生物可以花费@Rule[resource.action]{3 点动作}进行@Action[default interact]，从自己或一名相邻盟友身上拔出尖桩，结束这两种状态。流血伤害与两种状态的持续时间取决于陷阱的品质。</p><ul><li><p><strong>粗糙</strong> - 1 点伤害，持续 1 轮</p></li><li><p><strong>标准</strong> - 2 点伤害，持续 2 轮</p></li><li><p><strong>精良</strong> - 3 点伤害，持续 3 轮</p></li><li><p><strong>卓越</strong> - 4 点伤害，持续 4 轮</p></li><li><p><strong>大师级</strong> - 6 点伤害，持续 6 轮</p></li></ul>",
+          "name": "布设绊足桩 Arm Hobble Stakes",
+          "regionBehavior": {
+            "name": "触发绊足桩 Trigger Hobble Stakes",
+            "actions": {
+              "hobbleStakesTrigger": {
+                "description": "<p>若触发陷阱的生物的 @Rule[movement.size]{体型}达到 6 或更大，布设者就会对其 @Rule[defense.reflex] 防御发动一次 @Rule[skill.wilderness] 技能攻击。若未被抵抗，该攻击造成 @Rule[damageType.piercing] 伤害，并使其陷入 @Condition[bleeding] 和 @Condition[slowed]。</p>",
+                "name": "触发绊足桩 Trigger Hobble Stakes",
+                "effects": [
+                  {
+                    "name": "绊足桩 Hobble Stakes"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "Scrivener's Philter": {
+      "name": "抄写员灵药 Scrivener's Philter",
+      "description": {
+        "public": "<p>小瓶中盛着色泽浅淡的药液，像水面的油膜一样泛着变幻的彩光。药液浓稠如蜜，倾倒时流得很慢，有一丝灯烟和碾碎的薄荷叶的气味。初入口颇苦，余味干涩，仿佛舌上贴着一层纸。</p>"
+      },
+      "actions": {
+        "scrivenersPhilter": {
+          "description": "<p>饮用者获得@UUID[Compendium.crucible.talent.Item.versatileTransla]{多才多艺的翻译者}天赋的益处。灵药的品质决定此效果的持续时间：</p><ul><li><p><strong>粗糙</strong> - 15 分钟</p></li><li><p><strong>标准</strong> - 1 小时</p></li><li><p><strong>精良</strong> - 4 小时</p></li><li><p><strong>卓越</strong> - 12 小时</p></li><li><p><strong>大师级</strong> - 24 小时</p></li></ul>",
+          "name": "抄写员灵药 Scrivener's Philter"
+        }
+      }
+    },
+    "Poison Barb Snare": {
+      "actions": {
+        "poisonBarbSnareArm": {
+          "description": "<p>布设陷阱会在半径 2 英尺的圆形区域内放置一个危害，触发时便会产生效果。</p><p>陷阱触发时，布设陷阱的生物进行一次@Rule[skill.wilderness]技能攻击，对抗触发者的@Rule[defense.reflex]防御。若未能抵抗，淬毒的倒刺便以一次@Rule[action.slight]攻击刺入触发者体内，造成@Rule[damageType.poison]伤害并使其陷入@Condition[poisoned]。毒素伤害与该状态的持续时间取决于陷阱的品质。</p><ul><li><p>@Rule[quality.shoddy] - 1 点伤害，持续 1 轮</p></li><li><p>@Rule[quality.standard] - 2 点伤害，持续 2 轮</p></li><li><p>@Rule[quality.fine] - 3 点伤害，持续 3 轮</p></li><li><p>@Rule[quality.superior] - 4 点伤害，持续 4 轮</p></li><li><p>@Rule[quality.masterwork] - 6 点伤害，持续 6 轮</p></li></ul>",
+          "regionBehavior": {
+            "actions": {
+              "poisonBarbSnareTrigger": {
+                "description": "<p>布设陷阱的生物对触发者的 @Rule[defense.reflex] 防御发动一次 @Rule[skill.wilderness] 技能攻击。若未被抵抗，淬毒倒刺便以一次 @Rule[action.slight] 攻击刺入触发者体内，造成 @Rule[damageType.poison] 伤害，并使其陷入 @Condition[poisoned]。</p>",
+                "name": "触发毒刺陷阱 Trigger Poison Barb Snare",
+                "effects": [
+                  {
+                    "name": "毒刺陷阱 Poison Barb Snare"
+                  }
+                ]
+              }
+            },
+            "name": "触发毒刺陷阱 Trigger Poison Barb Snare"
+          },
+          "name": "布设毒刺陷阱 Arm Poison Barb Snare"
+        }
+      },
+      "name": "毒刺陷阱 Poison Barb Snare",
+      "description": {
+        "public": "<p>一圈淬毒的倒刺经过伪装，与周围的地形融为一体。陷阱布设完毕后，踏入其范围的生物就会将它触发。</p>"
       }
     }
   }

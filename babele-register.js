@@ -266,6 +266,7 @@ Hooks.once('i18nInit', () => {
  *   :129 / :7799  "Unique items cannot be enchanted with affixes."
  *   :141 / :7811  `Duplicate affix identifier "${affix.identifier}".`
  *   :145 / :7815  `Affix "${affix.identifier}" cannot be applied to item type "${data.type}".`
+ *   0.12.0 的类型不匹配提示还会指出类别（item.mjs:148）。
  *   :151 / :7821  `Prefix affixes (cost ${prefixSpent}) exceed the available prefix capacity of ${halfCapacity}.`
  *   :154 / :7824  `Suffix affixes (cost ${suffixSpent}) exceed the available suffix capacity of ${halfCapacity}.`
  * 捞起点：module/documents/active-effect.mjs:186 与 :224 都是
@@ -282,7 +283,7 @@ Hooks.once('i18nInit', () => {
  *
  * 保守做法（与上面天赋增强器补丁同款）：
  *  - 幂等标记 `__crucibleCnAffixMsgWrapped`，重复 setup 不会套娃；
- *  - 只在消息**整串**匹配这 5 条正则时改写，其余一律 `throw err` 原样透传；
+ *  - 只在消息整串匹配已知的词缀错误时改写，其余一律 `throw err` 原样透传；
  *  - 改写出的 Error 挂 `cause` 保留原始对象，方便排错；
  *  - 整体裹 try/catch，翻译逻辑自身出错也绝不吞掉原始异常。
  * 注意上游第 4/5 条里「Prefix」首字母大写、后半句「prefix」小写，不能用反向引用 `\1` 去凑。
@@ -298,6 +299,12 @@ const AFFIX_ERROR_RULES = [
     (m) => `词缀标识符「${m[1]}」重复。`],
   [/^Affix "(.+)" cannot be applied to item type "(.+)"\.$/,
     (m) => `词缀「${m[1]}」无法应用于物品类型「${m[2]}」。`],
+  [/^Affix "([^"]+)" cannot be applied to (\w+) category "([^"]+)"\.$/,
+    ([, affix, type, category]) => {
+      const typeLabel = CONFIG.Item.typeLabels[type] ?? type;
+      const categoryLabel = CONFIG.Item.dataModels[type]?.ITEM_CATEGORIES[category]?.label ?? category;
+      return `词缀「${affix}」无法应用于${game.i18n.localize(typeLabel)}的「${game.i18n.localize(categoryLabel)}」类别。`;
+    }],
   [/^Prefix affixes \(cost ([\d.]+)\) exceed the available prefix capacity of ([\d.]+)\.$/,
     (m) => `前缀词缀（消耗 ${m[1]}）超出可用的前缀容量 ${m[2]}。`],
   [/^Suffix affixes \(cost ([\d.]+)\) exceed the available suffix capacity of ([\d.]+)\.$/,
